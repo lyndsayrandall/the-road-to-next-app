@@ -25,7 +25,9 @@ import { getDb } from "@/prisma/db"; // Adjust path to where getDb is exported
 export const getTicket = async (id: number) => {
 
     const db = await getDb();
-
     const roleDb =  db.asServiceRole(); // Or db.asAnon() / db.asUser(jwt)
+    
+    console.log(`Returned  ticket ${id}.`);
     return await roleDb.orm.public.Ticket.whereUnique({ id   }).first();
-};
+
+}; // EOFn

@@ -22,8 +22,8 @@ async function main() {
         .affectedCount()
         .build();
 
-await serviceDb.execute(truncatePlan);
-await serviceDb.execute(resetSeqPlan);
+    await serviceDb.execute(truncatePlan);
+    await serviceDb.execute(resetSeqPlan);
 
     const tickets = await serviceDb.orm.public.Ticket.createAll([
       {
