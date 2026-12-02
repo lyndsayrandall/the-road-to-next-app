@@ -1,11 +1,11 @@
 
 
 import clsx from "clsx";
-import { LucideSquareArrowOutUpRight, LucideTrash } from "lucide-react";
+import { LucidePencil, LucideSquareArrowOutUpRight, LucideTrash } from "lucide-react";
 import Link  from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent,CardHeader, CardTitle } from "@/components/ui/card";
-import { ticketPath } from "@/paths";
+import { ticketEditPath, ticketPath } from "@/paths";
 import { deleteTicket } from "../actions/delete-ticket";
 import { TICKET_ICONS } from "../constants";
 import { Ticket } from "../types";
@@ -34,6 +34,14 @@ const TicketItem =( {ticket, isDetail}: TicketItemProps) => {
       </form>
     );
 
+    const editButton = (
+      <Button variant="outline" size="icon" >
+        <Link prefetch href={ticketEditPath(ticket.id)}>
+          <LucidePencil className="h-4 w-4" />
+        </Link>
+      </Button>
+    );
+
     return(
       <div className={clsx("w-full flex gap-x-1", {
         "max-w-[40%]": isDetail,
@@ -57,7 +65,17 @@ const TicketItem =( {ticket, isDetail}: TicketItemProps) => {
         </Card>
 
       <div className="flex flex-col gap-y-1">
-        {isDetail ? deleteButton : detailButton}
+        {isDetail ? (
+          <>
+            {editButton}
+            {deleteButton}
+          </>
+        ) : (
+          <>
+            {detailButton}
+            {editButton}
+          </>
+        )}
       </div>
 
       

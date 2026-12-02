@@ -11,3 +11,5 @@ export const ticketsPath = () : Route =>
 
 export const ticketPath = (ticketId: number) : Route =>
     `/tickets/${ticketId}`  as Route;// note the agave is used here as variable loaded
+
+export const ticketEditPath = (ticketId: number) => `/tickets/${ticketId}/edit`;

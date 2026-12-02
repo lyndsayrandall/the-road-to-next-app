@@ -4,8 +4,9 @@ import { Suspense } from "react";
 import { CardCompact } from "@/components/card-compact";
 import { Heading } from "@/components/heading";
 import { Spinner } from "@/components/spinner";
-import { TicketCreateForm } from "@/features/ticket/components/ticket-create-form";
+// import { TicketCreateForm } from "@/features/ticket/components/ticket-create-form";
 import { TicketList } from "@/features/ticket/components/ticket-list";
+import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 // import { ErrorBoundary } from "react-error-boundary";
 // import { Placeholder } from "@/components/placeholder";
 
@@ -23,7 +24,8 @@ const TicketsPage = () => {
         title="Create Ticket"
         description="A new ticket will be created"
         className="w-full max-w-[30%] self-center "
-        content={<TicketCreateForm />}
+        // content={<TicketUpdateForm ticket={ticket} />}
+        content={<TicketUpsertForm  />}
       />
 
         
