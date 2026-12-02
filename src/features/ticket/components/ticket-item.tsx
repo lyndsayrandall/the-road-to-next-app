@@ -36,7 +36,7 @@ const TicketItem =( {ticket, isDetail}: TicketItemProps) => {
 
     const editButton = (
       <Button variant="outline" size="icon" >
-        <Link prefetch href={ticketEditPath(ticket.id)}>
+        <Link prefetch={true} href={ticketEditPath(ticket.id)}>
           <LucidePencil className="h-4 w-4" />
         </Link>
       </Button>
