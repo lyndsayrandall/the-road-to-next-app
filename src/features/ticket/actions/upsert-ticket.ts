@@ -2,44 +2,60 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { z } from "zod";
+import { ActionState, fromErrorToActionState, toActionState } from "@/components/form/utils/to-action-state";
 import { ticketPath, ticketsPath } from "@/paths";
 import { getDb } from "@/prisma/db";
 
+
+
+const upsertTicketSchema = z.object({
+
+  title: z.string().min(1).max(100),
+  content: z.string().min(1).max(1024)
+
+})
+
 export const upsertTicket = async (
-  ticketId: number | undefined,
-  formData: FormData
-) => {
+                                    ticketId: number | undefined,
+                                    _actionState: ActionState,
+                                    formData: FormData
+                                  ) => {
 
+  try {
 
-  const data = {
-    title: formData.get("title") as string,
-    content: formData.get("content") as string,
-    status: (formData.get("status") || "OPEN") as "OPEN" | "IN_PROGRESS" | "DONE",
-  };
-    try {
-        const db = await getDb();
-        const roleDb = db.asServiceRole();
+        const data = upsertTicketSchema.parse({
+            title: formData.get("title") ,
+            content: formData.get("content") ,
+            status: (formData.get("status") || "OPEN") as "OPEN" | "IN_PROGRESS" | "DONE",
+          });
+      const db = await getDb();
+      const roleDb = db.asServiceRole();
 
-        await roleDb.orm.public.Ticket.upsert({
-        create: {
-            ...(ticketId ? { id: ticketId } : {}),
-            ...data,
-        },
-        update: data,
-        conflictOn: {
-            id: ticketId ?? 0,
-        },
-        });
-    } catch (error) {
-            console.log(`${error} `);
-        }
-  
+      await roleDb.orm.public.Ticket.upsert({
+      create: {
+          ...(ticketId ? { id: ticketId } : {}),
+          ...data,
+      },
+      update: data,
+      conflictOn: {
+          id: ticketId ?? 0,
+      },
+      });
+  } catch (error) {
+      // console.log(`${error} `);
+      return fromErrorToActionState(error, formData);
+  }
+
 
   revalidatePath(ticketsPath());
 
   if (ticketId) {
     redirect(ticketPath(ticketId));
   }
+  return toActionState(
+    "SUCCESS",
+    "Ticket Created");
 };
 
 

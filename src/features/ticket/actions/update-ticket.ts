@@ -13,7 +13,7 @@ export const updateTicket = async ( ticketId:number,formData: FormData) => {
     const content = formData.get("content") as string;  
     const status = (formData.get("status") ?? undefined) as "OPEN" | "IN_PROGRESS" | "DONE" | undefined; 
  
-    console.log("update:", { id, title, content,status });
+    // console.log("update:", { id, title, content,status });
     
     try{
             const db = await getDb();
