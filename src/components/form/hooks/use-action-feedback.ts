@@ -1,6 +1,6 @@
 
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { ActionState } from "@/components/form/utils/to-action-state";
 
 
@@ -19,14 +19,21 @@ const useActionFeedback = (
     actionState : ActionState,
     options: UseActionFeedbackOptions,
 ) =>{
+
+    const prevTimestamp = useRef(actionState.timestamp);
+    
     useEffect(() => {
+        const isUpdate = prevTimestamp.current !== actionState.timestamp;
+        if (!isUpdate) return;
+
         if (actionState.status === "SUCCESS"){
             options.onSuccess?.({actionState});
-        };
+        }
         if (actionState.status === "ERROR"){
             options.onError?.({actionState});
         }
-    },[ actionState ,options ]);
+        prevTimestamp.current = actionState.timestamp;
+    },[actionState, options]);
 };
 
 export { useActionFeedback }
