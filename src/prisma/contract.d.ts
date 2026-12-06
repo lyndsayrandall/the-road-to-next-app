@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'e0f03054bccfac3cc347b74a3f16e60c7c08ab946ab113dd96c3ac8e47d6e17b'>;
+  StorageHashBase<'3fbfd626b0779e107e2c4b00ad17e815ddaee58f7f54e3799aafa3c1ee48050c'>;
 export type ExecutionHash =
   ExecutionHashBase<'4276fe769ef3515645ad590f2ecdc9f5bb16bc42b67864d1d35955636d03f70d'>;
 export type ProfileHash =
@@ -325,8 +325,10 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 
 export namespace Models {
   export type public_Ticket = {
+    bounty: FieldOutputTypes['public']['Ticket']['bounty'];
     content: FieldOutputTypes['public']['Ticket']['content'];
     createdAt: FieldOutputTypes['public']['Ticket']['createdAt'];
+    deadline: FieldOutputTypes['public']['Ticket']['deadline'];
     id: FieldOutputTypes['public']['Ticket']['id'];
     status: FieldOutputTypes['public']['Ticket']['status'];
     title: FieldOutputTypes['public']['Ticket']['title'];
@@ -361,6 +363,12 @@ type ContractBase = Omit<
           readonly table: {
             readonly tickets: {
               columns: {
+                readonly bounty: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly content: {
                   readonly dataType: 'pg/varchar';
                   readonly codecId: 'sql/varchar@1';
@@ -373,6 +381,12 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
                   readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly deadline: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly id: {
@@ -440,6 +454,10 @@ type ContractBase = Omit<
         readonly models: {
           readonly Ticket: {
             readonly fields: {
+              readonly bounty: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
               readonly content: {
                 readonly nullable: false;
                 readonly type: {
@@ -455,6 +473,10 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly typeParams: { readonly precision: 3 };
                 };
+              };
+              readonly deadline: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly id: {
                 readonly nullable: false;
@@ -486,8 +508,10 @@ type ContractBase = Omit<
               readonly table: 'tickets';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly bounty: { readonly column: 'bounty' };
                 readonly content: { readonly column: 'content' };
                 readonly createdAt: { readonly column: 'createdAt' };
+                readonly deadline: { readonly column: 'deadline' };
                 readonly id: { readonly column: 'id' };
                 readonly status: { readonly column: 'status' };
                 readonly title: { readonly column: 'title' };

@@ -34,6 +34,13 @@
         "models": {
           "Ticket": {
             "fields": {
+              "bounty": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "content": {
                 "nullable": false,
                 "type": {
@@ -52,6 +59,13 @@
                   "typeParams": {
                     "precision": 3
                   }
+                }
+              },
+              "deadline": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
                 }
               },
               "id": {
@@ -98,11 +112,17 @@
             "relations": {},
             "storage": {
               "fields": {
+                "bounty": {
+                  "column": "bounty"
+                },
                 "content": {
                   "column": "content"
                 },
                 "createdAt": {
                   "column": "createdAt"
+                },
+                "deadline": {
+                  "column": "deadline"
                 },
                 "id": {
                   "column": "id"
@@ -146,6 +166,11 @@
                 }
               ],
               "columns": {
+                "bounty": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
                 "content": {
                   "codecId": "sql/varchar@1",
                   "dataType": "pg/varchar",
@@ -161,6 +186,11 @@
                   "typeParams": {
                     "precision": 3
                   }
+                },
+                "deadline": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
                 },
                 "id": {
                   "codecId": "pg/int4@1",
@@ -228,7 +258,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "e0f03054bccfac3cc347b74a3f16e60c7c08ab946ab113dd96c3ac8e47d6e17b"
+    "storageHash": "3fbfd626b0779e107e2c4b00ad17e815ddaee58f7f54e3799aafa3c1ee48050c"
   },
   "execution": {
     "executionHash": "4276fe769ef3515645ad590f2ecdc9f5bb16bc42b67864d1d35955636d03f70d",

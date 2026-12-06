@@ -30,20 +30,27 @@ async function main() {
         title: 'Fix login redirect loop',
         content: 'Users get stuck on /callback after signing in with OAuth.',
         status: 'OPEN',
+
       },
       {
         title: 'Update dashboard chart colors',
         content: 'Switch the primary bar color to match the new brand palette.',
         status: 'IN_PROGRESS',
+        deadline: new Date().toISOString().split("T")[0],
+        bounty: 499,        
       },
       {
         title: 'Set up Supabase RLS policies',
         content: 'Configured row-level security for the Ticket table.',
         status: 'DONE',
+        deadline: new Date().toISOString().split("T")[0],
+        bounty: 399,
       },
       {
         title: 'Optimize mobile navigation menu',
         content: 'Drawer lags slightly on smaller viewports.',
+        deadline: new Date().toISOString().split("T")[0],
+        bounty: 599,
       },
     ]);
 
