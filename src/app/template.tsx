@@ -1,5 +1,6 @@
 
 
+import { Suspense } from "react";
 import { RedirectToast } from "@/components/redirect-toast";
 
 type RootTemplateProps = {
@@ -10,7 +11,9 @@ export default function RootTemplate({ children }: RootTemplateProps) {
   return (
     <>
       <>{children}</>
-      <RedirectToast />
+       <Suspense fallback={null}>
+        <RedirectToast />
+       </Suspense>
     </>
   );
 }
