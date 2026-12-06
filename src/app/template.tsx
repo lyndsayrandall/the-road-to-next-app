@@ -1,4 +1,4 @@
-"use server";
+
 
 import { Suspense } from "react";
 import { RedirectToast } from "@/components/redirect-toast";
