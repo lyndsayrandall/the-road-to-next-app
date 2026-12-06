@@ -28,9 +28,11 @@ const TicketPage = async ({ params }: TicketPageProps) => {
   }
 
   return (
+    
     <div className = "flex justify-center animate-fade-from-left">
       <TicketItem ticket={ticket} isDetail={true} />
     </div>
+
   );
 };
 

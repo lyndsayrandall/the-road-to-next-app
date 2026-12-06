@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { upsertTicket } from "../actions/upsert-ticket";
-import { Ticket } from "../types";
+import { Ticket } from "../types"; 
 
 
 
@@ -37,13 +37,13 @@ const TicketUpsertForm = ({ ticket }: TicketUpsertFormProps) => {
       <Label htmlFor="title">Title</Label>
       <Input id="title" name="title" type="text"
              defaultValue={
-              (ticket?.title ?? actionState.payload?.get("title") as string) } />
+              ( actionState.payload?.get("title") as string ?? ticket?.title   ) } />
       <FieldError actionState={actionState} name="title" />
 
-      <Label htmlFor="content">Content</Label>
+      <Label htmlFor="content">Content</Label> 
       <Textarea id="content" name="content" 
             defaultValue={
-              (ticket?.content ?? actionState.payload?.get("content") as string ) } />
+              ( actionState.payload?.get("content") as string ?? ticket?.content  ) } />
       <FieldError actionState={actionState} name="content" />
 
       {ticket &&

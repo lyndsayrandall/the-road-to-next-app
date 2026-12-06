@@ -3,7 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { ActionState, fromErrorToActionState, toActionState } from "@/components/form/utils/to-action-state";
+import { setCookieByKey } from "@/actions/cookies";
+import {  ActionState,
+          fromErrorToActionState,
+          toActionState } from "@/components/form/utils/to-action-state";
 import { ticketPath, ticketsPath } from "@/paths";
 import { getDb } from "@/prisma/db";
 
@@ -24,11 +27,11 @@ export const upsertTicket = async (
 
   try {
 
-        const data = upsertTicketSchema.parse({
-            title: formData.get("title") ,
-            content: formData.get("content") ,
-            status: (formData.get("status") || "OPEN") as "OPEN" | "IN_PROGRESS" | "DONE",
-          });
+      const data = upsertTicketSchema.parse({
+          title: formData.get("title") ,
+          content: formData.get("content") ,
+          status: (formData.get("status") || "OPEN") as "OPEN" | "IN_PROGRESS" | "DONE",
+        });
       const db = await getDb();
       const roleDb = db.asServiceRole();
 
@@ -51,7 +54,11 @@ export const upsertTicket = async (
   revalidatePath(ticketsPath());
 
   if (ticketId) {
+    await setCookieByKey("toast", "Ticket Updated");
+    // revalidatePath(ticketPath(ticketId));
+    revalidatePath(ticketsPath());
     redirect(ticketPath(ticketId));
+    
   }
   return toActionState(
     "SUCCESS",
