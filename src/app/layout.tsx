@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Toaster expand= {true} />
-          <RedirectToast />
+          
         </ThemeProvider>
       </body>
     </html>
