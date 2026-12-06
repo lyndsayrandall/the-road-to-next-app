@@ -19,7 +19,7 @@ type DatePickerProps = {
 
 const DatePicker = ({ id, name, defaultValue }: DatePickerProps) => {
   const [date, setDate] = useState<Date | undefined>(
-    defaultValue ? parse(defaultValue, "yyyy-MM-dd", new Date()) : new Date()
+    defaultValue ? parse(defaultValue, "yyyy-MM-dd", new Date()) : undefined
   );
 
     const [open, setOpen] = useState(false);
@@ -38,16 +38,19 @@ const DatePicker = ({ id, name, defaultValue }: DatePickerProps) => {
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger id={id} className="w-full" >
-        <Button
-          type="button"
-          variant="outline"
-          className="justify-start text-left font-normal"
-        >
+      <PopoverTrigger id={id} 
+                      render={
+                            <Button
+                              type="button"
+                              variant="outline"
+                              className="w-full justify-start text-left font-normal"
+                            />
+                          }    >
+
           <LucideCalendar className="mr-2 h-4 w-4" />
           {displayValue}
           <input type="hidden" name={name} value={submitValue} />
-        </Button>
+     
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">
         <Calendar
