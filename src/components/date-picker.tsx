@@ -2,7 +2,7 @@
 
 import { format, parse } from "date-fns";
 import { LucideCalendar } from "lucide-react";
-import { useState } from "react";
+import { useImperativeHandle, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -11,57 +11,74 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
+
+export type imperativeHandleFromDatePicker ={
+  reset: () => void;
+};
+
 type DatePickerProps = {
   id: string;
   name: string;
   defaultValue?: string | undefined;
+  imperativeHandleRef?: React.RefObject<imperativeHandleFromDatePicker>;
 };
 
-const DatePicker = ({ id, name, defaultValue }: DatePickerProps) => {
-  const [date, setDate] = useState<Date | undefined>(
-    defaultValue ? parse(defaultValue, "yyyy-MM-dd", new Date()) : undefined
-  );
+
+
+const DatePicker = ({ 
+        id,
+        name,
+        imperativeHandleRef,
+        defaultValue }: DatePickerProps) => {
+
+    const [date, setDate] = useState<Date | undefined>(
+            defaultValue ? parse(defaultValue, "yyyy-MM-dd", new Date()) : undefined
+    );
 
     const [open, setOpen] = useState(false);
 
-  // Format sent to the server action / database
-  const submitValue = date ? format(date, "yyyy-MM-dd") : "";
-  // Format shown to the user in the UI
-  const displayValue = date ? format(date, "dd/MM/yyyy") : "Pick a date";
+    useImperativeHandle(imperativeHandleRef, () => ({
+      reset: () => setDate(new Date()),
+    }));
 
-  const handleSelect = (selectedDate: Date | undefined) => {
-    setDate(selectedDate);
-    setOpen(false);
-  };
+    // Format sent to the server action / database
+    const submitValue = date ? format(date, "yyyy-MM-dd") : "";
+    // Format shown to the user in the UI
+    const displayValue = date ? format(date, "dd/MM/yyyy") : "Pick a date";
 
-//   const formattedStringDate = date ? format(date, "yyyy-MM-dd") : "";
+    const handleSelect = (selectedDate: Date | undefined) => {
+      setDate(selectedDate);
+      setOpen(false);
+    };
 
-  return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger id={id} 
-                      render={
-                            <Button
-                              type="button"
-                              variant="outline"
-                              className="w-full justify-start text-left font-normal"
-                            />
-                          }    >
+    //   const formattedStringDate = date ? format(date, "yyyy-MM-dd") : "";
 
-          <LucideCalendar className="mr-2 h-4 w-4" />
-          {displayValue}
-          <input type="hidden" name={name} value={submitValue} />
-     
-      </PopoverTrigger>
-      <PopoverContent className="w-auto p-0">
-        <Calendar
-          mode="single"
-          selected={date}
-          onSelect={handleSelect}
-          autoFocus
-        />
-      </PopoverContent>
-    </Popover>
-  );
+    return (
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger id={id} 
+                        render={
+                              <Button
+                                type="button"
+                                variant="outline"
+                                className="w-full justify-start text-left font-normal"
+                              />
+                            }    >
+
+            <LucideCalendar className="mr-2 h-4 w-4" />
+            {displayValue}
+            <input type="hidden" name={name} value={submitValue} />
+      
+        </PopoverTrigger>
+        <PopoverContent className="w-auto p-0">
+          <Calendar
+            mode="single"
+            selected={date}
+            onSelect={handleSelect}
+            autoFocus
+          />
+        </PopoverContent>
+      </Popover>
+    );
 };
 
 export { DatePicker };

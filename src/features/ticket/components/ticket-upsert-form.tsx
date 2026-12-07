@@ -1,7 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
-import { DatePicker } from "@/components/date-picker";
+import { useActionState,
+         useRef } from "react";
+import { DatePicker,
+         imperativeHandleFromDatePicker } from "@/components/date-picker";
 import { FieldError } from "@/components/form/field-error";
 import { Form } from "@/components/form/form";
 import { SubmitButton } from "@/components/form/submit-button";
@@ -27,10 +29,19 @@ const TicketUpsertForm = ({ ticket }: TicketUpsertFormProps) => {
     EMPTY_ACTION_STATE
   )
 
+  const datePickerImperativeHandleRef =
+        useRef<imperativeHandleFromDatePicker>(null)
+
+  const handleSuccess = () => {
+    console.log("Success Handler tickt-upsert-form")
+    datePickerImperativeHandleRef.current?.reset();
+  }
+
   return (
     <Form
       action= {action}
       actionState = {actionState}
+      onSuccess={handleSuccess}
     >
       {ticket &&
       <><Label htmlFor="id">Ticket Id</Label>
@@ -57,13 +68,14 @@ const TicketUpsertForm = ({ ticket }: TicketUpsertFormProps) => {
         <div className="w-1/2">
           <Label htmlFor="deadline">Deadline</Label>
           <DatePicker
+            // key={actionState.timestamp}
             id="deadline"
             name="deadline"
-            
             defaultValue={
               (actionState.payload?.get("deadline") as string) ??
               ticket?.deadline
             }
+            imperativeHandleRef={datePickerImperativeHandleRef}
           />
           <FieldError actionState={actionState} name="deadline" />
         </div>
