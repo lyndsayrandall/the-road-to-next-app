@@ -4,6 +4,7 @@
 
 
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { CardCompact } from "@/components/card-compact";
 // import { TicketUpdateForm } from "@/features/ticket/components/ticket-update-form";
@@ -19,6 +20,10 @@ type TicketEditPageProps = {
 // 1. Extract the dynamic data fetching into its own async component
 const TicketEditContent = async ({ params }: TicketEditPageProps) => {
   const { ticketId } = await params;
+
+  // Tell Next.js to wait for a real request before the DB pool calls Date.now()
+  await connection();
+  
   const ticket = await getTicket(Number(ticketId));
 
   if (!ticket) {

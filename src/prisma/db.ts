@@ -16,7 +16,10 @@ export function getDb(): Promise<SupabaseDb> {
       contract: contractFromJson<Contract>(contractJson),
       url: process.env['DATABASE_URL']!,
       jwksUrl: process.env['SUPABASE_JWKS_URL']!,
-    });
+    }).catch((err) => {
+      globalForPrisma.dbPromise = undefined;
+      throw err;
+    });;
   }
   return globalForPrisma.dbPromise;
 }
