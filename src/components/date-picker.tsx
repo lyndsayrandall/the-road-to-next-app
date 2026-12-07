@@ -2,7 +2,7 @@
 
 import { format, parse } from "date-fns";
 import { LucideCalendar } from "lucide-react";
-import { useImperativeHandle, useState } from "react";
+import { startTransition, useEffect, useImperativeHandle, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -10,6 +10,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { _undefined } from "zod/v4/core";
 
 
 export type imperativeHandleFromDatePicker ={
@@ -23,6 +24,8 @@ type DatePickerProps = {
   imperativeHandleRef?: React.Ref<imperativeHandleFromDatePicker>;
 };
 
+// Static reference date so parse() doesn't call new Date() during prerender
+const REFERENCE_DATE = new Date(0);
 
 
 const DatePicker = ({ 
@@ -32,10 +35,18 @@ const DatePicker = ({
         defaultValue }: DatePickerProps) => {
 
     const [date, setDate] = useState<Date | undefined>(
-            defaultValue ? parse(defaultValue, "yyyy-MM-dd", new Date()) : undefined
+            defaultValue ? parse(defaultValue, "yyyy-MM-dd", REFERENCE_DATE) : undefined
     );
 
     const [open, setOpen] = useState(false);
+
+    useEffect(() => {
+    if (!defaultValue) {
+      startTransition(() => {
+        setDate(new Date());
+      });
+    }
+  }, [defaultValue]);
 
     useImperativeHandle(imperativeHandleRef, () => ({
       reset: () => setDate(new Date()),

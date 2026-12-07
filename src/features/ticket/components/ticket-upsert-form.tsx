@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState,
-         useRef } from "react";
-import { DatePicker,
-         imperativeHandleFromDatePicker } from "@/components/date-picker";
+         useRef        
+         } from "react";
+import { DatePicker, imperativeHandleFromDatePicker } from "@/components/date-picker";
 import { FieldError } from "@/components/form/field-error";
 import { Form } from "@/components/form/form";
 import { SubmitButton } from "@/components/form/submit-button";
@@ -13,72 +13,85 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { fromCent } from "@/utils/currency";
 import { upsertTicket } from "../actions/upsert-ticket";
-import { Ticket } from "../types"; 
+import { Ticket } from "../types";
 
 
-
-
-type TicketUpsertFormProps ={
-    ticket?: Ticket;
-}
+type TicketUpsertFormProps = {
+  ticket?: Ticket;
+};
 
 const TicketUpsertForm = ({ ticket }: TicketUpsertFormProps) => {
-
-  const[actionState,action] = useActionState(
+  const [actionState, action] = useActionState(
     upsertTicket.bind(null, ticket?.id),
     EMPTY_ACTION_STATE
-  )
+  );
+  
 
   const datePickerImperativeHandleRef =
-        useRef<imperativeHandleFromDatePicker>(null)
+    useRef<imperativeHandleFromDatePicker>(null);
 
   const handleSuccess = () => {
-    console.log("Success Handler tickt-upsert-form")
+    console.log("Success Handler ticket-upsert-form");
     datePickerImperativeHandleRef.current?.reset();
-  }
+  };
+
+  // // Formats today's date as "YYYY-MM-DD"
+  // await connection();
+  // const today = new Date().toISOString().split("T")[0];
 
   return (
-    <Form
-      action= {action}
-      actionState = {actionState}
-      onSuccess={handleSuccess}
-    >
-      {ticket &&
-      <><Label htmlFor="id">Ticket Id</Label>
-      <Input name="id" defaultValue={ticket.id} readOnly={true} /></>}
+    <Form action={action} actionState={actionState} onSuccess={handleSuccess}>
+      {ticket && (
+        <>
+          <Label htmlFor="id">Ticket Id</Label>
+          <Input name="id" defaultValue={ticket.id} readOnly={true} />
+        </>
+      )}
 
       <Label htmlFor="title">Title</Label>
-      <Input id="title" name="title" type="text"
-             defaultValue={
-              ( actionState.payload?.get("title") as string ?? ticket?.title   ) } />
+      <Input
+        id="title"
+        name="title"
+        type="text"
+        defaultValue={
+          (actionState.payload?.get("title") as string) ?? ticket?.title
+        }
+      />
       <FieldError actionState={actionState} name="title" />
 
-      <Label htmlFor="content">Content</Label> 
-      <Textarea id="content" name="content" 
-            defaultValue={
-              ( actionState.payload?.get("content") as string ?? ticket?.content  ) } />
+      <Label htmlFor="content">Content</Label>
+      <Textarea
+        id="content"
+        name="content"
+        defaultValue={
+          (actionState.payload?.get("content") as string) ?? ticket?.content
+        }
+      />
       <FieldError actionState={actionState} name="content" />
 
-      {ticket &&
-      <>
-      <Label htmlFor="id">Status </Label>
-      <Input name="status" defaultValue={ticket.status} readOnly ={true}/></>}
+      {ticket && (
+        <>
+          <Label htmlFor="status">Status</Label>
+          <Input name="status" defaultValue={ticket.status} readOnly={true} />
+        </>
+      )}
 
       <div className="flex gap-x-2 mb-1">
         <div className="w-1/2">
           <Label htmlFor="deadline">Deadline</Label>
           <DatePicker
-            // key={actionState.timestamp}
             id="deadline"
             name="deadline"
             defaultValue={
               (actionState.payload?.get("deadline") as string) ??
               ticket?.deadline 
+              
             }
             imperativeHandleRef={datePickerImperativeHandleRef}
           />
           <FieldError actionState={actionState} name="deadline" />
         </div>
+
         <div className="w-1/2">
           <Label htmlFor="bounty">Bounty ($)</Label>
           <Input
@@ -96,7 +109,6 @@ const TicketUpsertForm = ({ ticket }: TicketUpsertFormProps) => {
       </div>
 
       <SubmitButton label={ticket ? "Edit" : "Create"} />
-      
     </Form>
   );
 };
