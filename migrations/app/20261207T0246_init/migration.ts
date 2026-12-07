@@ -1,15 +1,15 @@
 #!/usr/bin/env -S node
+import type { Contract as End } from '../../snapshots/f85343bad20453bd1c18325844ef4872dc2ebb49bfb34ce1bec77205b78bc2bd/contract';
+import endContract from '../../snapshots/f85343bad20453bd1c18325844ef4872dc2ebb49bfb34ce1bec77205b78bc2bd/contract.json' with { type: 'json' };
 import {
+  Migration,
+  MigrationCLI,
   checkExpression,
   col,
   lit,
-  Migration,
-  MigrationCLI,
   primaryKey,
   sql,
 } from '@prisma/orm-postgres/migration';
-import type { Contract as End } from '../../snapshots/e0f03054bccfac3cc347b74a3f16e60c7c08ab946ab113dd96c3ac8e47d6e17b/contract';
-import endContract from '../../snapshots/e0f03054bccfac3cc347b74a3f16e60c7c08ab946ab113dd96c3ac8e47d6e17b/contract.json' with { type: 'json' };
 
 export default class M extends Migration<never, End> {
   override readonly endContractJson = endContract;
@@ -21,6 +21,7 @@ export default class M extends Migration<never, End> {
         schema: 'public',
         table: 'tickets',
         columns: [
+          col('bounty', 'int4', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
           col('content', 'character varying(1024)', {
             notNull: true,
             codecRef: { codecId: 'sql/varchar@1', typeParams: { length: 1024 } },
@@ -29,6 +30,7 @@ export default class M extends Migration<never, End> {
             notNull: true,
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
+          col('deadline', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('id', 'SERIAL', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
           col('status', 'text', {
             notNull: true,

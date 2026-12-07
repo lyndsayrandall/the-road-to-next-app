@@ -45,7 +45,7 @@
     "execute": [
       {
         "description": "create table \"tickets\"",
-        "sql": "CREATE TABLE \"public\".\"tickets\" (\n  \"content\" character varying(1024) NOT NULL,\n  \"createdAt\" timestamptz(3) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"status\" text DEFAULT 'OPEN' NOT NULL,\n  \"title\" character varying(100) NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"tickets_status_check_21bcd8dd\" CHECK (\"status\" IN ('OPEN', 'IN_PROGRESS', 'DONE'))\n)",
+        "sql": "CREATE TABLE \"public\".\"tickets\" (\n  \"bounty\" int4 NOT NULL,\n  \"content\" character varying(1024) NOT NULL,\n  \"createdAt\" timestamptz(3) NOT NULL,\n  \"deadline\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"status\" text DEFAULT 'OPEN' NOT NULL,\n  \"title\" character varying(100) NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"tickets_status_check_21bcd8dd\" CHECK (\"status\" IN ('OPEN', 'IN_PROGRESS', 'DONE'))\n)",
         "params": []
       }
     ],
