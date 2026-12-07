@@ -2,12 +2,8 @@
 // static dynamic section of the course.
 export const instant = false;
 
-
-
-
-
-
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { TicketItem } from "@/features/ticket/components/ticket-item"
 import { getTicket } from "@/features/ticket/queries/get-ticket";
 
@@ -21,6 +17,7 @@ type TicketPageProps = {
 
 const TicketPage = async ({ params }: TicketPageProps) => {
   const { ticketId } = await params;
+  await connection();
   const ticket = await getTicket(ticketId);
 
   if (!ticket) {

@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { format, parse } from "date-fns";
-import { LucidePencil, LucideSquareArrowOutUpRight, LucideTrash } from "lucide-react";
+import { LucideMoreVertical, LucidePencil, LucideSquareArrowOutUpRight, LucideTrash } from "lucide-react";
 import Link  from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card,
@@ -15,6 +15,7 @@ import { toCurrencyFromCent } from "@/utils/currency";
 import { deleteTicket } from "../actions/delete-ticket";
 import { TICKET_ICONS } from "../constants";
 import { Ticket } from "../types";
+import { TicketMoreMenu } from "./ticket-more-menu";
 
 type TicketItemProps ={
   ticket: Ticket;
@@ -47,6 +48,16 @@ const TicketItem =( {ticket, isDetail}: TicketItemProps) => {
         </Link>
       </Button>
     );
+
+    const moreMenu=(
+      <TicketMoreMenu 
+            ticket ={ticket}
+            trigger = {
+              <Button variant="outline" size="icon">
+                <LucideMoreVertical className="h-4 w-4" />
+              </Button>}
+      />
+    )  
 
     return(
       <div className={clsx("w-full flex gap-x-1", {
@@ -88,6 +99,7 @@ const TicketItem =( {ticket, isDetail}: TicketItemProps) => {
           <>
             {detailButton}
             {editButton}
+            {moreMenu}
           </>
         )}
       </div>

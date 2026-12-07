@@ -20,7 +20,7 @@ type DatePickerProps = {
   id: string;
   name: string;
   defaultValue?: string | undefined;
-  imperativeHandleRef?: React.RefObject<imperativeHandleFromDatePicker>;
+  imperativeHandleRef?: React.Ref<imperativeHandleFromDatePicker>;
 };
 
 

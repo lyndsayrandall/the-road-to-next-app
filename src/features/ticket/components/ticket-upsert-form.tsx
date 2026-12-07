@@ -73,7 +73,7 @@ const TicketUpsertForm = ({ ticket }: TicketUpsertFormProps) => {
             name="deadline"
             defaultValue={
               (actionState.payload?.get("deadline") as string) ??
-              ticket?.deadline
+              ticket?.deadline 
             }
             imperativeHandleRef={datePickerImperativeHandleRef}
           />
