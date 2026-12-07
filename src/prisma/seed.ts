@@ -26,12 +26,7 @@ async function main() {
     await serviceDb.execute(resetSeqPlan);
 
     const tickets = await serviceDb.orm.public.Ticket.createAll([
-      {
-        title: 'Fix login redirect loop',
-        content: 'Users get stuck on /callback after signing in with OAuth.',
-        status: 'OPEN',
-
-      },
+ 
       {
         title: 'Update dashboard chart colors',
         content: 'Switch the primary bar color to match the new brand palette.',
