@@ -94,6 +94,7 @@ const TicketItem =( {ticket, isDetail}: TicketItemProps) => {
           <>
             {editButton}
             {deleteButton}
+            {moreMenu}
           </>
         ) : (
           <>

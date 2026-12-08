@@ -60,7 +60,7 @@ export const upsertTicket = async (
 
   if (ticketId) {
     await setCookieByKey("toast", "Ticket Updated");
-    // revalidatePath(ticketPath(ticketId));
+    revalidatePath(ticketPath(ticketId));
     revalidatePath(ticketsPath());
     redirect(ticketPath(ticketId));
     
