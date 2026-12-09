@@ -1,8 +1,12 @@
 
 
+// eslint-disable-next-line simple-import-sort/imports
 import clsx from "clsx";
 import { format, parse } from "date-fns";
-import { LucideMoreVertical, LucidePencil, LucideSquareArrowOutUpRight, LucideTrash } from "lucide-react";
+import { LucideMoreVertical,
+         LucidePencil,
+         LucideSquareArrowOutUpRight,
+         LucideTrash } from "lucide-react";
 import Link  from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card,
@@ -12,10 +16,11 @@ import { Card,
          CardTitle } from "@/components/ui/card";
 import { ticketEditPath, ticketPath } from "@/paths";
 import { toCurrencyFromCent } from "@/utils/currency";
-import { deleteTicket } from "../actions/delete-ticket";
-import { TICKET_ICONS } from "../constants";
-import { Ticket } from "../types";
-import { TicketMoreMenu } from "./ticket-more-menu";
+import { deleteTicket } from "@/features/ticket/actions/delete-ticket";
+import { TICKET_ICONS } from "@/features/ticket/constants";
+import { Ticket } from "@/features/ticket/types";
+import { TicketMoreMenu } from "@/features/ticket/components/ticket-more-menu";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 
 type TicketItemProps ={
   ticket: Ticket;
@@ -33,12 +38,14 @@ const TicketItem =( {ticket, isDetail}: TicketItemProps) => {
     )
 
     const deleteButton = (
-      <form action={deleteTicket.bind(null, ticket.id)}>
-        {/* Shadcn declared button need type submit to action */}
-        <Button variant="outline" size="icon" type="submit" > 
-          <LucideTrash className="h-4 w-4" />
-        </Button>
-      </form>
+      <ConfirmDialog
+        action={deleteTicket.bind(null, ticket.id)}
+        trigger={
+          <Button variant="outline" size="icon">
+            <LucideTrash className="h-4 w-4" />
+          </Button>
+        }
+      />
     );
 
     const editButton = (

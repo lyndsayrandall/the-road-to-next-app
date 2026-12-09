@@ -33,9 +33,14 @@ const TicketMoreMenu =({ ticket, trigger }: TicketMoreMenuProps) =>{
     );
 
     const handleUpdateTicketStatus = async (value: string) => {
-        const result = await updateTicketStatus(ticket.id,
+        const promise = updateTicketStatus(ticket.id,
                                                 value as TicketStatus);
-
+        
+        toast.promise(promise, {
+            loading:"Updating Status......",
+        });
+        
+        const result = await promise;
         console.log("Server Action Update Status response:", result);
 
         if (result.status === "ERROR") {
