@@ -16,11 +16,10 @@ import { Card,
          CardTitle } from "@/components/ui/card";
 import { ticketEditPath, ticketPath } from "@/paths";
 import { toCurrencyFromCent } from "@/utils/currency";
-import { deleteTicket } from "@/features/ticket/actions/delete-ticket";
 import { TICKET_ICONS } from "@/features/ticket/constants";
 import { Ticket } from "@/features/ticket/types";
 import { TicketMoreMenu } from "@/features/ticket/components/ticket-more-menu";
-import { ConfirmDialog } from "@/components/confirm-dialog";
+
 
 type TicketItemProps ={
   ticket: Ticket;
@@ -36,17 +35,6 @@ const TicketItem =( {ticket, isDetail}: TicketItemProps) => {
         </Link>
       </Button>
     )
-
-    const deleteButton = (
-      <ConfirmDialog
-        action={deleteTicket.bind(null, ticket.id)}
-        trigger={
-          <Button variant="outline" size="icon">
-            <LucideTrash className="h-4 w-4" />
-          </Button>
-        }
-      />
-    );
 
     const editButton = (
       <Button variant="outline" size="icon" >
@@ -100,7 +88,6 @@ const TicketItem =( {ticket, isDetail}: TicketItemProps) => {
         {isDetail ? (
           <>
             {editButton}
-            {deleteButton}
             {moreMenu}
           </>
         ) : (

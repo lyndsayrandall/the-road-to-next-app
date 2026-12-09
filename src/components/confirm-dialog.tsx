@@ -1,4 +1,5 @@
 
+import { cloneElement, useActionState, useState } from "react";
 import { AlertDialog,
          AlertDialogAction,
          AlertDialogCancel,
@@ -6,27 +7,39 @@ import { AlertDialog,
          AlertDialogDescription,
          AlertDialogFooter,
          AlertDialogHeader,
-         AlertDialogTitle,
-         AlertDialogTrigger,
-         Button } from "@/components/ui/alert-dialog";
+         AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { Form } from "./form/form";
+import { SubmitButton } from "./form/submit-button";
+import { ActionState, EMPTY_ACTION_STATE } from "./form/utils/to-action-state";
 
-type ConfirmDialogProps = {
+type UseConfirmDialogArgs = {
     title? : string;
     description? : string;
-    action : (payload: FormData) => void;
-    trigger: React.ReactElement;
+    action : () => Promise<ActionState>;
+    trigger: React.ReactElement<{ onClick?: () => void }>;
 }
 
-const ConfirmDialog = ({
+const useConfirmDialog = ({
   title = "Are you absolutely sure?",
   description = "This action cannot be undone. Make sure you understand the consequences.",
-  action,
+  action ,
   trigger,
-}: ConfirmDialogProps) => {
-  return (
-    <AlertDialog>
-      <AlertDialogTrigger render={trigger}  />
-      
+}: UseConfirmDialogArgs) => {
+
+  const[isOpen,setIsOpen] = useState(false);
+
+  const dialogTrigger = cloneElement(trigger, {
+    onClick: () => setIsOpen((state) => !state),
+  })
+
+  const[actionState, formAction] = useActionState(action, EMPTY_ACTION_STATE);
+
+  const handleSuccess= () => {
+    setIsOpen(false);
+  };
+
+  const dialog = (
+    <AlertDialog open = {isOpen} onOpenChange={setIsOpen}>   
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
@@ -35,14 +48,20 @@ const ConfirmDialog = ({
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
         
-        <form action={action}>
-            <AlertDialogAction render={<Button type="submit">Confirm</Button>} />
-        </form>
+        <Form 
+          action={formAction}
+          actionState={actionState}
+          onSuccess={handleSuccess}
+        >
+            <AlertDialogAction render={<SubmitButton label="Confirm" />} />
+        </Form>
         
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
   );
+
+  return [dialogTrigger,dialog] as const;
 };
 
-export { ConfirmDialog };
+export { useConfirmDialog };
