@@ -5,8 +5,7 @@ import clsx from "clsx";
 import { format, parse } from "date-fns";
 import { LucideMoreVertical,
          LucidePencil,
-         LucideSquareArrowOutUpRight,
-         LucideTrash } from "lucide-react";
+         LucideSquareArrowOutUpRight } from "lucide-react";
 import Link  from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card,

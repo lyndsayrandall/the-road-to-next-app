@@ -70,7 +70,7 @@ const TicketMoreMenu =({ ticket, trigger }: TicketMoreMenuProps) =>{
       {deleteDialog}
 
       <DropdownMenu>
-        <DropdownMenuTrigger >{trigger}</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={trigger}></DropdownMenuTrigger>
         <DropdownMenuContent className="w-56" side="right">
           {ticketStatusRadioGroupItems}
           <DropdownMenuSeparator />
