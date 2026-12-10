@@ -6,6 +6,10 @@ import type {Route} from "next";
 export const homePath = () : Route =>
     "/";
 
+export const signUpPath = () : Route => "/sign-up";
+export const signInPath = (): Route => "/sign-in";
+export const passwordForgotPath = () : Route => "/password-forgot";
+
 export const ticketsPath = () : Route =>
     "/tickets";
 
@@ -14,3 +18,4 @@ export const ticketPath = (ticketId: number) : Route =>
 
 export const ticketEditPath = (ticketId: number): Route => 
            `/tickets/${ticketId}/edit` as Route;
+

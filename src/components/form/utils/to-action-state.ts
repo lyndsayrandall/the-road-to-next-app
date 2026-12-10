@@ -54,14 +54,18 @@ export const fromErrorToActionState = (
 }; //EoFn
 
 
-export const toActionState= (
+export const toActionState = (
   status: ActionState["status"],
-  message: string): ActionState =>{
+  message: string,
+  formData?: FormData,
+  fieldErrors: Record<string, string[] | undefined> = {}
+): ActionState => {
   return {
     status,
     message,
-    fieldErrors :{},
+    fieldErrors,
+    payload: formData,
     timestamp: Date.now(),
-  }
+  };
 };
 

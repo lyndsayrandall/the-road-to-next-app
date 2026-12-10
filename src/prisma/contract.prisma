@@ -1,29 +1,121 @@
 // use prisma-8
 
+
+model User {
+  id            String           @id
+  name          String
+  username      String?          @unique
+  email         String           @unique
+  emailVerified Boolean          @default(false)
+  image         String?
+  passwordHash  String?
+  createdAt     DateTime         @default(now())
+  updatedAt     temporal.UpdatedAt
+  sessions      Session[]
+  accounts      Account[]
+  tickets       Ticket[]
+
+  @@rls
+  @@map("user")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime
+  updatedAt             DateTime
+
+  @@rls
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime
+  updatedAt  DateTime
+
+  @@rls
+  @@index([identifier])
+  @@map("verification")
+}
+
+model Session {
+  id        String           @id
+  expiresAt DateTime
+  token     String           @unique
+  createdAt DateTime         @default(now())
+  updatedAt temporal.UpdatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User             @relation(references: [id], fields: [userId], onDelete: Cascade)
+
+  @@rls
+  @@index([userId])
+  @@map("session")
+}
+
 model Ticket {
-  id        Int          @id @default(autoincrement())
+  id        Int              @id @default(autoincrement())
   createdAt temporal.CreatedAt
   updatedAt temporal.UpdatedAt
   title     String(storage: varchar, length: 100)
   content   String(storage: varchar, length: 1024)
-  status    TicketStatus @default(OPEN)
-  deadline  String 
-  bounty    Int 
+  status    TicketStatus     @default(OPEN)
+  deadline  String
+  bounty    Int
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@rls
-  @@map("tickets") // Optional: maps to a lowercase plural table name in Supabase
-
+  @@index([userId])
+  @@map("tickets")
 }
 
 enum TicketStatus {
-  OPEN = "OPEN"
+  OPEN        = "OPEN"
   IN_PROGRESS = "IN_PROGRESS"
-  DONE = "DONE"
+  DONE        = "DONE"
 }
 
-// model User {
-//   id    Int     @id @default(autoincrement())
-//   email String  @unique
+// --- RLS Policies for Ticket ---
+// Adjust the role (e.g., authenticated vs app_user) and user ID lookup to match your Supabase setup
 
-//   @@rls
-// }
+policy_select ticket_owner_select {
+  target = Ticket
+  roles  = [authenticated]
+  using  = sql`"userId" = current_setting('request.jwt.claim.sub', true)`
+}
+
+policy_insert ticket_owner_insert {
+  target    = Ticket
+  roles     = [authenticated]
+  withCheck = sql`"userId" = current_setting('request.jwt.claim.sub', true)`
+}
+
+policy_update ticket_owner_update {
+  target    = Ticket
+  roles     = [authenticated]
+  using     = sql`"userId" = current_setting('request.jwt.claim.sub', true)`
+  withCheck = sql`"userId" = current_setting('request.jwt.claim.sub', true)`
+}
+
+policy_delete ticket_owner_delete {
+  target = Ticket
+  roles  = [authenticated]
+  using  = sql`"userId" = current_setting('request.jwt.claim.sub', true)`
+}
