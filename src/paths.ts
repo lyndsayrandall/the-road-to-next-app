@@ -8,7 +8,7 @@ export const homePath = () : Route =>
 
 export const signUpPath = () : Route => "/sign-up";
 export const signInPath = (): Route => "/sign-in";
-export const passwordForgotPath = () : Route => "/password-forgot";
+export const passwordForgotPath = () : Route => "/forgot-password";
 
 export const ticketsPath = () : Route =>
     "/tickets";

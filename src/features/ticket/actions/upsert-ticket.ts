@@ -27,6 +27,12 @@ export const upsertTicket = async (
                                     formData: FormData
                                   ) => {
 
+  const { user } = await getAuth();
+
+  if (!user) {
+    redirect(signInPath());
+  }
+
   try {
 
       const bountyCents  = Math.round(Number(formData.get("bounty"))*100);
@@ -44,6 +50,7 @@ export const upsertTicket = async (
       create: {
           ...(ticketId ? { id: ticketId } : {}),
           ...data,
+          userId: user.id,
       },
       update: data,
       conflictOn: {
@@ -70,4 +77,12 @@ export const upsertTicket = async (
     "Ticket Created");
 };
 
+
+function getAuth(): { user: any; } | PromiseLike<{ user: any; }> {
+  throw new Error("Function not implemented.");
+}
+
+function signInPath(): any {
+  throw new Error("Function not implemented.");
+}
 
