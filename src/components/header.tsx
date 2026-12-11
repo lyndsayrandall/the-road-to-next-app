@@ -1,14 +1,26 @@
-
-
 import { LucideKanban } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
+import { SignOutForm } from "@/features/auth/components/sign-out-form";
+import { getAuth } from "@/features/auth/queries/get-auth";
 import { homePath, signInPath, signUpPath, ticketsPath } from "@/paths";
 import { ThemeSwitcher } from "./theme/theme-switcher";
 import { buttonVariants } from "./ui/button";
 
-const Header = () => {
+const HeaderNavItems =  async() => {
+  const { user } = await getAuth();
 
-  const navItems = (
+  return user ? (
+    <>
+      <Link
+        href={ticketsPath()}
+        className={buttonVariants({ variant: "default" })}
+      >
+        Tickets
+      </Link>
+      <SignOutForm />
+    </>
+  ) : (
     <>
       <Link
         href={signUpPath()}
@@ -22,14 +34,11 @@ const Header = () => {
       >
         Sign In
       </Link>
-          <Link
-        href={ticketsPath()}
-        className={buttonVariants({ variant: "default" })}
-      >
-        Tickets
-      </Link>
     </>
   );
+};
+
+const Header = () => {
   return (
     <nav
       className="
@@ -39,7 +48,7 @@ const Header = () => {
         w-full flex py-2.5 px-5 justify-between
       "
     >
-      <div className="flex align-items gap-x-2">
+      <div className="flex items-center gap-x-2">
         <Link
           href={homePath()}
           className={buttonVariants({ variant: "ghost" })}
@@ -48,11 +57,12 @@ const Header = () => {
           <h1 className="text-lg font-semibold">TicketBounty</h1>
         </Link>
       </div>
-      <div className="flex align-items gap-x-2">
+      <div className="flex items-center gap-x-2">
         <ThemeSwitcher />
-      {navItems}
+        <Suspense fallback={null}>
+          <HeaderNavItems />
+        </Suspense>
       </div>
-
     </nav>
   );
 };

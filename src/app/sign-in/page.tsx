@@ -11,7 +11,7 @@ const SignInPage = () => {
       <CardCompact
         title="Sign In"
         description="Sign in to your account"
-        className="w-full max-w-[420px] animate-fade-from-top"
+        className="w-full max-w-[40%] animate-fade-from-top"
         content={<SignInForm />}
         footer={
           <div className="flex justify-between w-full">
