@@ -2,8 +2,9 @@
 
 import { io } from "next/cache";
 import { getDb } from "@/prisma/db"; // Adjust path to where getDb is exported
+import { TicketWithUser } from "../types";
 
-export const getTickets = async () => {
+export const getTickets = async () : Promise<TicketWithUser[]>  => {
 
   // Must be outside try/catch so Next.js can intercept the prerender bailout
   await io();
@@ -20,7 +21,7 @@ export const getTickets = async () => {
     .all();
   
 
-  return tickets;
+  return tickets as TicketWithUser[];
   } catch (error) {
     console.error("Failed to fetch tickets:", error);
     return [];
