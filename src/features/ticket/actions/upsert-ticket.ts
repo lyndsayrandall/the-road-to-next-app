@@ -7,7 +7,8 @@ import { setCookieByKey } from "@/actions/cookies";
 import {  ActionState,
           fromErrorToActionState,
           toActionState } from "@/components/form/utils/to-action-state";
-import { ticketPath, ticketsPath } from "@/paths";
+import { getAuth } from "@/features/auth/queries/get-auth";
+import { signInPath,ticketPath, ticketsPath } from "@/paths";
 import { getDb } from "@/prisma/db";
 
 
@@ -68,9 +69,8 @@ export const upsertTicket = async (
   if (ticketId) {
     await setCookieByKey("toast", "Ticket Updated");
     revalidatePath(ticketPath(ticketId));
-    revalidatePath(ticketsPath());
+    revalidatePath(`${ticketPath(ticketId)}/edit`); // 👈 Clears the cached edit page
     redirect(ticketPath(ticketId));
-    
   }
   return toActionState(
     "SUCCESS",
@@ -78,11 +78,4 @@ export const upsertTicket = async (
 };
 
 
-function getAuth(): { user: any; } | PromiseLike<{ user: any; }> {
-  throw new Error("Function not implemented.");
-}
-
-function signInPath(): any {
-  throw new Error("Function not implemented.");
-}
 

@@ -1,33 +1,25 @@
 
 
-// import { initialTickets } from "@/data";
-// import { Ticket } from "../types";
-
-
-
-
-// export const getTicket = async (id:string): Promise<Ticket | null> =>{
-
-
-//     await new Promise((resolve) => setTimeout(resolve,2000));
-
-//     const maybeTicket = initialTickets.find((ticket) => ticket.id === id);
-
-//     return new Promise((resolve) => {
-//         resolve(maybeTicket || null);
-//     });
-
-
-// };
-
+import { io } from "next/cache";
 import { getDb } from "@/prisma/db"; // Adjust path to where getDb is exported
 
 export const getTicket = async (id: number) => {
+  // Must be outside try/catch so Next.js can intercept the prerender bailout
+  await io();
 
+  try {
     const db = await getDb();
-    const roleDb =  db.asServiceRole(); // Or db.asAnon() / db.asUser(jwt)
-    
-    console.log(`Returned  ticket ${id}.`);
-    return await roleDb.orm.public.Ticket.whereUnique({ id   }).first();
+    const roleDb = db.asServiceRole(); // Or db.asAnon() / db.asUser(jwt)
 
+    const ticket = await roleDb.orm.public.Ticket
+      .whereUnique({ id })
+      .include('user', (u) => u.select("id","name", "username"))
+      .first();
+
+    console.log(`Returned ticket ${id}.`);
+    return ticket;
+  } catch (error) {
+    console.error(`Failed to fetch ticket ${id}:`, error);
+    return null;
+  }
 }; // EOFn

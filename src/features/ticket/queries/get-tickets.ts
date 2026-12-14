@@ -15,12 +15,14 @@ export const getTickets = async () => {
   const roleDb =  db.asServiceRole(); // Or db.asAnon() / db.asUser(jwt)
   
   const tickets = await roleDb.orm.public.Ticket
+    .include('user', (u) => u.select("id","name", "username"))
     .orderBy((t) => t.createdAt.desc())
     .all();
   
 
   return tickets;
   } catch (error) {
-            console.log(`${error} `);
+    console.error("Failed to fetch tickets:", error);
+    return [];
   }
 };//EoFn

@@ -1,3 +1,6 @@
+
+
+
 import { LucideKanban } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -30,7 +33,7 @@ const HeaderNavItems =  async() => {
       </Link>
       <Link
         href={signInPath()}
-        className={buttonVariants({ variant: "outline" })}
+        className={buttonVariants({ variant: "default" })}
       >
         Sign In
       </Link>

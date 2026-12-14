@@ -16,12 +16,12 @@ import { Card,
 import { ticketEditPath, ticketPath } from "@/paths";
 import { toCurrencyFromCent } from "@/utils/currency";
 import { TICKET_ICONS } from "@/features/ticket/constants";
-import { Ticket } from "@/features/ticket/types";
+import { TicketWithUser } from "@/features/ticket/types";
 import { TicketMoreMenu } from "@/features/ticket/components/ticket-more-menu";
 
 
 type TicketItemProps ={
-  ticket: Ticket;
+  ticket: TicketWithUser;
   isDetail?: boolean;
 }
 
@@ -76,6 +76,8 @@ const TicketItem =( {ticket, isDetail}: TicketItemProps) => {
             <CardFooter className="flex justify-between">
               <p className="text-sm text-muted-foreground">
                 {format(parse(ticket.deadline, "yyyy-MM-dd", new Date()), "dd/MM/yyyy")}
+                &nbsp;by&nbsp;
+                {ticket.user.name}
               </p>
               <p className="text-sm text-muted-foreground  tabular-nums">
                 {toCurrencyFromCent(ticket.bounty)}

@@ -4,6 +4,9 @@ export const instant = false;
 
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { Suspense } from "react";
+import { Spinner } from "@/components/spinner";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { TicketItem } from "@/features/ticket/components/ticket-item"
 import { getTicket } from "@/features/ticket/queries/get-ticket";
 
@@ -15,7 +18,10 @@ type TicketPageProps = {
   }>;
 };
 
-const TicketPage = async ({ params }: TicketPageProps) => {
+const TicketContent = async ({ params }: TicketPageProps) => {
+
+  await getAuthOrRedirect();
+  
   const { ticketId } = await params;
   await connection();
   const ticket = await getTicket(ticketId);
@@ -32,5 +38,11 @@ const TicketPage = async ({ params }: TicketPageProps) => {
 
   );
 };
-
+const TicketPage = ({ params }: TicketPageProps) => {
+  return (
+    <Suspense fallback={<Spinner />}>
+      <TicketContent params={params} />
+    </Suspense>
+  );
+};
 export default TicketPage;
