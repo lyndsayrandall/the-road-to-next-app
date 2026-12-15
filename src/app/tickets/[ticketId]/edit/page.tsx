@@ -1,9 +1,13 @@
+
+
+
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { CardCompact } from "@/components/card-compact";
 import { Spinner } from "@/components/spinner";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
+import { isOwner } from "@/features/auth/utils/is-0wner";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 import { getTicket } from "@/features/ticket/queries/get-ticket";
 
@@ -14,16 +18,18 @@ type TicketEditPageProps = {
 };
 
 const TicketEditContent = async ({ params }: TicketEditPageProps) => {
-  await getAuthOrRedirect();
+  
+  const { user } = await getAuthOrRedirect();
 
   const { ticketId } = await params;
   await connection();
   const ticket = await getTicket(Number(ticketId));
+  const isTicketFound = Boolean(ticket);
+  const isTicketOwner = isOwner(user, ticket);
 
-  if (!ticket) {
+  if (!isTicketFound || !isTicketOwner) {
     notFound();
   }
-
   return (
     <CardCompact
       title="Edit Ticket"
