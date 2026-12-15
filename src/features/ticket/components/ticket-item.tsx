@@ -69,9 +69,14 @@ const TicketItem =( {ticket, isDetail}: TicketItemProps) => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <span className="line-clamp-3 whitespace-break-spaces">
+              <p
+                className={clsx("whitespace-break-spaces break-words", {
+                  "line-clamp-3": !isDetail,
+                  "max-h-60 overflow-y-auto pr-2": isDetail,
+                })}
+              >
                 {ticket.content}
-              </span>
+              </p>
             </CardContent>
             <CardFooter className="flex justify-between">
               <p className="text-sm text-muted-foreground">
