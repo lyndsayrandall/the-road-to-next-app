@@ -18,16 +18,16 @@ type TicketEditPageProps = {
 };
 
 const TicketEditContent = async ({ params }: TicketEditPageProps) => {
-  
+
   const { user } = await getAuthOrRedirect();
 
   const { ticketId } = await params;
   await connection();
   const ticket = await getTicket(Number(ticketId));
-  const isTicketFound = Boolean(ticket);
+  
   const isTicketOwner = isOwner(user, ticket);
 
-  if (!isTicketFound || !isTicketOwner) {
+  if (!ticket  || !isTicketOwner) {
     notFound();
   }
   return (
