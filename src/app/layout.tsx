@@ -1,10 +1,11 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Suspense } from "react";
 import { Header } from "@/components/header";
-import { RedirectToast } from "@/components/redirect-toast";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { WindowSessionGuardSlot } from "@/features/auth/components/window-session-guard-slot";
 import { cn } from "@/lib/utils";
 
 
@@ -33,6 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           suppressHydrationWarning >
       <body className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}> 
         <ThemeProvider>
+          <Suspense fallback={null}>
+            <WindowSessionGuardSlot />
+          </Suspense>
+
           <Header />
           <main 
             className=" min-h-screen flex-1
