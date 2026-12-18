@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { CardCompact } from "@/components/card-compact";
 import { Spinner } from "@/components/spinner";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
-import { isOwner } from "@/features/auth/utils/is-0wner";
+import { isOwner } from "@/features/auth/utils/is-owner";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 import { getTicket } from "@/features/ticket/queries/get-ticket";
 
@@ -25,9 +25,9 @@ const TicketEditContent = async ({ params }: TicketEditPageProps) => {
   await connection();
   const ticket = await getTicket(Number(ticketId));
   
-  const isTicketOwner = isOwner(user, ticket);
+  // const isTicketOwner = isOwner(user, ticket);
 
-  if (!ticket  || !isTicketOwner) {
+   if (!ticket){ // || !isTicketOwner) {
     notFound();
   }
   return (

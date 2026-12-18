@@ -4,30 +4,28 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { setCookieByKey } from "@/actions/cookies";
-import {  ActionState,
-          fromErrorToActionState,
-          toActionState } from "@/components/form/utils/to-action-state";
+import {
+  ActionState,
+  fromErrorToActionState,
+  toActionState,
+} from "@/components/form/utils/to-action-state";
 import { getAuth } from "@/features/auth/queries/get-auth";
-import { signInPath,ticketPath, ticketsPath } from "@/paths";
+import { isOwner } from "@/features/auth/utils/is-owner";
+import { signInPath, ticketPath, ticketsPath } from "@/paths";
 import { getDb } from "@/prisma/db";
 
-
-
 const upsertTicketSchema = z.object({
-
   title: z.string().min(1).max(100),
   content: z.string().min(1).max(1024),
-  deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Is required" ),
+  deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Is required"),
   bounty: z.coerce.number().positive(),
-
-})
+});
 
 export const upsertTicket = async (
-                                    ticketId: number | undefined,
-                                    _actionState: ActionState,
-                                    formData: FormData
-                                  ) => {
-
+  ticketId: number | undefined,
+  _actionState: ActionState,
+  formData: FormData
+) => {
   const { user } = await getAuth();
 
   if (!user) {
@@ -35,47 +33,55 @@ export const upsertTicket = async (
   }
 
   try {
+    const db = await getDb();
+    const roleDb = db.asServiceRole();
 
-      const bountyCents  = Math.round(Number(formData.get("bounty"))*100);
-      const data = upsertTicketSchema.parse({
-          title: formData.get("title") ,
-          content: formData.get("content") ,
-          status: (formData.get("status") || "OPEN") as "OPEN" | "IN_PROGRESS" | "DONE",
-          deadline: formData.get("deadline"),
-          bounty: bountyCents,
-        });
-      const db = await getDb();
-      const roleDb = db.asServiceRole();
+  if (ticketId) {
+    const ticket = await roleDb.orm.public.Ticket.where({
+      id: ticketId,
+    }).first();
 
-      await roleDb.orm.public.Ticket.upsert({
+    if (!ticket || !isOwner(user, ticket)) {
+      return toActionState("ERROR", "Not authorized");
+    }
+  }
+
+    const bountyCents = Math.round(Number(formData.get("bounty")) * 100);
+    const data = upsertTicketSchema.parse({
+      title: formData.get("title"),
+      content: formData.get("content"),
+      status: (formData.get("status") || "OPEN") as
+        | "OPEN"
+        | "IN_PROGRESS"
+        | "DONE",
+      deadline: formData.get("deadline"),
+      bounty: bountyCents,
+    });
+
+    await roleDb.orm.public.Ticket.upsert({
       create: {
-          ...(ticketId ? { id: ticketId } : {}),
-          ...data,
-          userId: user.id,
+        ...(ticketId ? { id: ticketId } : {}),
+        ...data,
+        userId: user.id,
       },
       update: data,
       conflictOn: {
-          id: ticketId ?? 0,
+        id: ticketId ?? 0,
       },
-      });
+    });
   } catch (error) {
-      // console.log(`${error} `);
-      return fromErrorToActionState(error, formData);
+    return fromErrorToActionState(error, formData);
   }
-
 
   revalidatePath(ticketsPath());
 
   if (ticketId) {
     await setCookieByKey("toast", "Ticket Updated");
     revalidatePath(ticketPath(ticketId));
-    revalidatePath(`${ticketPath(ticketId)}/edit`); // 👈 Clears the cached edit page
+    revalidatePath(`${ticketPath(ticketId)}/edit`);
     redirect(ticketPath(ticketId));
   }
-  return toActionState(
-    "SUCCESS",
-    "Ticket Created");
+
+  return toActionState("SUCCESS", "Ticket Created");
 };
-
-
 
