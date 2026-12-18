@@ -4,24 +4,24 @@ import { io } from "next/cache";
 import { getDb } from "@/prisma/db"; // Adjust path to where getDb is exported
 import { TicketWithUser } from "../types";
 
-export const getTickets = async () : Promise<TicketWithUser[]>  => {
+export const getTickets = async (userId: string | undefined) : Promise<TicketWithUser[]>  => {
 
   // Must be outside try/catch so Next.js can intercept the prerender bailout
   await io();
 
-  try{
-  
-  const db = await getDb();
+  try {
+    const db = await getDb();
+    const roleDb = db.asServiceRole();
 
-  const roleDb =  db.asServiceRole(); // Or db.asAnon() / db.asUser(jwt)
-  
-  const tickets = await roleDb.orm.public.Ticket
-    .include('user', (u) => u.select("id","name", "username"))
-    .orderBy((t) => t.createdAt.desc())
-    .all();
-  
+    const baseQuery = roleDb.orm.public.Ticket
+      .include("user", (u) => u.select("id", "name", "username"))
+      .orderBy((t) => t.createdAt.desc());
 
-  return tickets as TicketWithUser[];
+    const tickets = userId
+      ? await baseQuery.where((t) => t.userId.eq(userId)).all()
+      : await baseQuery.all();
+
+    return tickets as TicketWithUser[];
   } catch (error) {
     console.error("Failed to fetch tickets:", error);
     return [];

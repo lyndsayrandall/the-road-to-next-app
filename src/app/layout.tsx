@@ -38,7 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <WindowSessionGuardSlot />
           </Suspense>
 
-          <Header />
+          <Suspense fallback={<div className="h-16 border-b" />}>
+            <Header />
+          </Suspense>
           <main 
             className=" min-h-screen flex-1
                         overflow-y-auto overflow-x-hidden
