@@ -5,7 +5,10 @@ import { cn } from "@/lib/utils";
 import { navItems } from "../constants";
 import { SidebarItem } from "./sidebar-item";
 
-const Sidebar = () => {
+const SidebarClient = () => {
+
+ 
+  
   const [isTransition, setTransition] = useState(false);
   const [isOpen, setOpen] = useState(false);
 
@@ -18,6 +21,7 @@ const Sidebar = () => {
   return (
     <nav
       className={cn(
+        "animate-sidebar-from-left",
         "h-screen border-r pt-24",
         isTransition && "duration-200",
         isOpen ? "md:w-60 w-19.5" : "w-19.5"
@@ -49,4 +53,5 @@ const Sidebar = () => {
   );
 };
 
-export { Sidebar };
+export { SidebarClient };
+

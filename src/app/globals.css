@@ -48,30 +48,38 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@theme inline {
-
+@theme {
   --animate-fade-from-top: fade-from-top 0.5s ease-out;
+  --animate-fade-from-left: fade-from-left 0.5s ease-out;
+  --animate-sidebar-from-left: sidebar-from-left 0.5s ease-out;
 
   @keyframes fade-from-top {
     0% {
       opacity: 0;
       transform: translateY(-16px);
     }
-
     100% {
       opacity: 1;
       transform: translateY(0);
     }
   }
 
-  --animate-fade-from-left: fade-from-left 0.5s ease-out;
-
   @keyframes fade-from-left {
     0% {
       opacity: 0;
       transform: translateX(-160px);
     }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
 
+  @keyframes sidebar-from-left {
+    0% {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
     100% {
       opacity: 1;
       transform: translateX(0);

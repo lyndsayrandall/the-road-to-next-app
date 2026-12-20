@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { Suspense } from "react";
 import { Header } from "@/components/header";
-import { Sidebar } from "@/components/sidebar/components/sidebar";
+import { Sidebar } from "@/components/sidebar/components/sidebar-server";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { WindowSessionGuardSlot } from "@/features/auth/components/window-session-guard-slot";
@@ -41,21 +41,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
           <Suspense fallback={<div className="h-16 border-b" />}>
             <Header />
-          </Suspense>
+         
            <div className="flex h-screen overflow-hidden border-collapse">
-            <Sidebar />
-            <main
-              className="
-                min-h-screen flex-1
-                overflow-y-auto overflow-x-hidden
-                py-24 px-8
-                bg-secondary/20
-                flex flex-col
-              "
-            >
-              {children}
-            </main>
-          </div>
+              <Sidebar />
+              <main
+                className="
+                  min-h-screen flex-1
+                  overflow-y-auto overflow-x-hidden
+                  py-24 px-8
+                  bg-secondary/20
+                  flex flex-col
+                "
+              >
+                {children}
+              </main>
+            </div>
+          </Suspense>
           <Toaster expand= {true} />
           
         </ThemeProvider>
