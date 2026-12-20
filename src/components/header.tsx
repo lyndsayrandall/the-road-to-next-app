@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { SignOutForm } from "@/features/auth/components/sign-out-form";
 import { getAuth } from "@/features/auth/queries/get-auth";
-import { homePath, signInPath, signUpPath, ticketsPath } from "@/paths";
+import { homePath, signInPath, signUpPath } from "@/paths";
 import { ThemeSwitcher } from "./theme/theme-switcher";
 import { buttonVariants } from "./ui/button";
 
@@ -15,12 +15,6 @@ const HeaderNavItems =  async() => {
 
   return user ? (
     <>
-      <Link
-        href={ticketsPath()}
-        className={buttonVariants({ variant: "default" })}
-      >
-        Tickets
-      </Link>
       <SignOutForm />
     </>
   ) : (
