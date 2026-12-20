@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { cn } from "@/lib/utils";
 import { navItems } from "../constants";
 import { SidebarItem } from "./sidebar-item";
@@ -27,13 +27,22 @@ const Sidebar = () => {
     >
       <div className="px-3 py-2">
         <nav className="space-y-2">
-          {navItems.map((navItem) => (
-            <SidebarItem
-              key={navItem.title}
-              isOpen={isOpen}
-              navItem={navItem}
-            />
-          ))}
+          <Suspense
+            fallback={navItems.map((navItem) => (
+              <div
+                key={navItem.title}
+                className="h-9 w-full rounded-md bg-muted/40 animate-pulse"
+              />
+            ))}
+          >
+            {navItems.map((navItem) => (
+              <SidebarItem
+                key={navItem.title}
+                isOpen={isOpen}
+                navItem={navItem}
+              />
+            ))}
+          </Suspense>
         </nav>
       </div>
     </nav>
