@@ -20,7 +20,7 @@ export const updateTicket = async ( ticketId:number,formData: FormData) => {
             const roleDb =  db.asServiceRole(); // Or db.asAnon() / db.asUser(jwt)
             await roleDb.orm.public.Ticket
             .where({ id })
-            .update({
+            .updateFirst({
                 title,
                 content,
                 status

@@ -31,7 +31,7 @@ export const deleteTicket = async (id: number) => {
       return toActionState("ERROR", "Not authorized");
     }
 
-    await roleDb.orm.public.Ticket.whereUnique({ id }).delete();
+    await roleDb.orm.public.Ticket.whereUnique({ id }).deleteFirst();
   } catch (error) {
     return fromErrorToActionState(error);
   }

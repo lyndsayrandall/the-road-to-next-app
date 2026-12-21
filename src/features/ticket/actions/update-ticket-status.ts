@@ -58,7 +58,7 @@ export const updateTicketStatus = async (
 
     await roleDb.orm.public.Ticket
     .where({ id: ticketId }) // Sets [TypeState].hasWhere = true
-    .update({
+    .updateFirst({
         status: parsedStatus ,
     });
   } catch (error) {

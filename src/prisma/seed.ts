@@ -40,7 +40,6 @@ async function main() {
         username: 'admin1',
         email: 'admin1@admin.com',
         emailVerified: true,
-        passwordHash,
       },
     ]);
 
