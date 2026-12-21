@@ -4,9 +4,9 @@
 import { LucideKanban } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
-import { SignOutForm } from "@/features/auth/components/sign-out-form";
 import { getAuth } from "@/features/auth/queries/get-auth";
 import { homePath, signInPath, signUpPath } from "@/paths";
+import { AccountDropdown } from "./account-dropdown";
 import { ThemeSwitcher } from "./theme/theme-switcher";
 import { buttonVariants } from "./ui/button";
 
@@ -14,8 +14,11 @@ const HeaderNavItems =  async() => {
   const { user } = await getAuth();
 
   return user ? (
-    <>
-      <SignOutForm />
+    // <>
+    //   <SignOutForm />
+    // </>
+    <> 
+      <AccountDropdown user= {user}/>
     </>
   ) : (
     <>
