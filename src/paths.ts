@@ -19,3 +19,7 @@ export const ticketPath = (ticketId: number) : Route =>
 export const ticketEditPath = (ticketId: number): Route => 
            `/tickets/${ticketId}/edit` as Route;
 
+
+export const accountProfilePath = () :Route => "/account/profile";
+export const accountPasswordPath = () :Route => "/account/password";
+
