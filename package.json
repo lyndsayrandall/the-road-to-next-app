@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma contract emit && next build",
+    "generate:routes": "node scripts/generate-routes.mts",
+    "dev": "npm run generate:routes && next dev",
+    "build": "npm run generate:routes && prisma contract emit && next build",
     "start": "next start",
     "lint": "eslint",
     "lint-fix": "eslint --fix",
