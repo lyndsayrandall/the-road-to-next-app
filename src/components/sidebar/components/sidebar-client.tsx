@@ -1,14 +1,25 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { usePathname } from "next/navigation";
+import { Suspense,
+         useState } from "react";
 import { cn } from "@/lib/utils";
+import { signInPath,
+         signUpPath } from "@/paths";
+import { getActivePath } from "@/utils/get-active-path";
 import { navItems } from "../constants";
 import { SidebarItem } from "./sidebar-item";
 
 const SidebarClient = () => {
 
  
-  
+  const pathName = usePathname();
+
+  const { activeIndex } = getActivePath(
+    pathName,
+    navItems.map((navItem) => navItem.href),
+    [signInPath(), signUpPath()]
+  );
   const [isTransition, setTransition] = useState(false);
   const [isOpen, setOpen] = useState(false);
 
@@ -39,10 +50,11 @@ const SidebarClient = () => {
               />
             ))}
           >
-            {navItems.map((navItem) => (
+            {navItems.map((navItem, index) => (
               <SidebarItem
                 key={navItem.title}
                 isOpen={isOpen}
+                isActive={activeIndex === index}
                 navItem={navItem}
               />
             ))}
