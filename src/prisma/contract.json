@@ -518,13 +518,6 @@
                   "kind": "scalar"
                 }
               },
-              "passwordHash": {
-                "nullable": true,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
               "updatedAt": {
                 "nullable": false,
                 "type": {
@@ -609,9 +602,6 @@
                 },
                 "name": {
                   "column": "name"
-                },
-                "passwordHash": {
-                  "column": "passwordHash"
                 },
                 "updatedAt": {
                   "column": "updatedAt"
@@ -1178,11 +1168,6 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
-                "passwordHash": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": true
-                },
                 "updatedAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -1293,7 +1278,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "3fcee0d1c580693d057c3f3744c1a316585a67563975ecfee64404e2bed182b3"
+    "storageHash": "7c4c0bd5d0b94dfb16bb4a8d34543ee0f7368cc09edb3bd38e8be31939dc17ba"
   },
   "execution": {
     "executionHash": "c9f875681557700d3bc4f65fc390eb0b593f2c7353ab5eb2b4dd95eadf5d3896",
@@ -1407,7 +1392,7 @@
       "id": "supabase",
       "kind": "extension",
       "targetId": "postgres",
-      "version": "8.0.0-rc.28"
+      "version": "8.0.0-rc.29"
     }
   },
   "meta": {},
