@@ -1,6 +1,7 @@
 
 
 
+import { SearchInput } from "@/components/search-input";
 import { getTickets } from "../queries/get-tickets";
 import { TicketItem } from "./ticket-item";
 
@@ -14,6 +15,10 @@ const TicketList = async ({ userId }: TicketListProps) => {
 
   return (
     <div className="flex-1 flex flex-col items-center gap-y-4 animate-fade-from-top">
+      <div className="w-full max-w-[30%] ">
+        <SearchInput placeholder="Search tickets ..." />
+      </div>
+
       {tickets?.map((ticket) => (
         <TicketItem key={ticket.id} ticket={ticket} />
       ))}
