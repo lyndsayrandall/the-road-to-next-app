@@ -14,6 +14,8 @@ const SearchInput = ({ placeholder }: SearchInputProps) => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { replace } = useRouter();
+  
+  const currentSearch = searchParams.get("search") ?? "";
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
@@ -33,7 +35,11 @@ const SearchInput = ({ placeholder }: SearchInputProps) => {
     });
   };
 
-  return <Input placeholder={placeholder} onChange={handleSearch} />;
+  return <Input 
+              defaultValue={currentSearch}
+              placeholder={placeholder} 
+              onChange={handleSearch} 
+              />;
 };
 
 export { SearchInput };

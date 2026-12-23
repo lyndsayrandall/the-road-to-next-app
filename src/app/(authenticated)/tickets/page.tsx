@@ -1,5 +1,3 @@
-
-
 import { Suspense } from "react";
 import { CardCompact } from "@/components/card-compact";
 import { Heading } from "@/components/heading";
@@ -8,30 +6,40 @@ import { AuthGuard } from "@/features/auth/components/auth-guard";
 import { getAuth } from "@/features/auth/queries/get-auth";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
+import { SearchParams } from "@/features/ticket/search-params";
 import { getBaseUrl } from "@/utils/url";
 
+type TicketsPageProps = {
+  searchParams: Promise<SearchParams>;
+};
 
-async function UserTicketList() {
-  const { user } = await getAuth();
-  return <TicketList userId={user?.id} />;
-}
+  async function UserTicketList({
+    searchParams,
+  }: {
+    searchParams: Promise<SearchParams>;
+  }) {
+    const [{ user }, resolvedSearchParams] = await Promise.all([
+      getAuth(),
+      searchParams,
+    ]);
 
+    return (
+      <Suspense
+        key={JSON.stringify(resolvedSearchParams)}
+        fallback={<Spinner />}
+      >
+        <TicketList userId={user?.id} searchParams={resolvedSearchParams} />
+      </Suspense>
+    );
+  }
 
-
-const TicketsPage = async () => {
-
-  // const { user } = await getAuth();
-
+const TicketsPage = ({ searchParams }: TicketsPageProps) => {
   console.log(getBaseUrl());
 
- 
 
   return (
-  
-    <div className = "flex-1 flex flex-col gap-y-8">
-      <Heading 
-          title="My Tickets" 
-          description="All your tickets at one place" />
+    <div className="flex-1 flex flex-col gap-y-8">
+      <Heading title="My Tickets" description="All your tickets at one place" />
 
       <Suspense fallback={<Spinner />}>
         <AuthGuard>
@@ -41,15 +49,12 @@ const TicketsPage = async () => {
             className="w-full max-w-[30%] self-center"
             content={<TicketUpsertForm />}
           />
+          
+          <UserTicketList searchParams={searchParams} />
 
-          <Suspense key="ticketlistfetch" fallback={<Spinner />}>
-             <UserTicketList />
-          </Suspense>
         </AuthGuard>
       </Suspense>
-        
     </div>
-  
   );
 };
 
