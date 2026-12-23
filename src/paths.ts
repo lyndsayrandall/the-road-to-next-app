@@ -22,4 +22,5 @@ export const ticketEditPath = (ticketId: number): Route =>
 
 export const accountProfilePath = () :Route => "/account/profile";
 export const accountPasswordPath = () :Route => "/account/password";
+export const userEditProfilePath = () : Route => "/account/profile/edit";
 
