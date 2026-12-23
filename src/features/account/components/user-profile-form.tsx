@@ -168,7 +168,7 @@ const UserProfileForm = ({
                   isEdit ? (user.email ?? "") : (user.email ?? "None entered")
                 }
                 readOnly={!isEdit}
-                className={isEdit ? editableClassName : readOnlyClassName}
+                className={readOnlyClassName}
               />
             </div>
 
