@@ -1,20 +1,22 @@
 "use client";
 
 import { format } from "date-fns";
-import { LucideCheck, LucidePencil, LucideUser } from "lucide-react";
+import { LucidePencil,
+         LucideSaveCheck,
+         LucideUser } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { useActionState } from "react";
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { IconTooltipButton } from "@/components/icon-tooltip-button";
+import { Avatar,
+         AvatarFallback,
+         AvatarImage } from "@/components/ui/avatar";
+import {  Card,
+          CardContent,
+          CardFooter,
+          CardHeader,
+          CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { authClient } from "@/lib/auth-client";
@@ -68,18 +70,23 @@ const UserProfileForm = ({
     : "None entered";
 
   const sideActionButton = isEdit ? (
-    <Button type="submit" variant="outline" size="icon" disabled={isPending}>
-      <LucideCheck className="h-4 w-4" />
-    </Button>
+    <IconTooltipButton
+      type="submit"
+      label="Save changes"
+      side= "right"
+      disabled={isPending}
+    >
+      <LucideSaveCheck className="h-4 w-4" />
+    </IconTooltipButton>
   ) : editHref ? (
-    <Button
-      variant="outline"
-      size="icon"
+    <IconTooltipButton
+      label="Edit profile"
+      side="right"
       nativeButton={false}
       render={<Link prefetch={true} href={editHref} />}
     >
       <LucidePencil className="h-4 w-4" />
-    </Button>
+    </IconTooltipButton>
   ) : null;
 
   const content = (
