@@ -1,14 +1,23 @@
-
+// sidebar.tsx
 
 import { getAuth } from "@/features/auth/queries/get-auth";
+import { cn } from "@/lib/utils";
 import { SidebarClient } from "./sidebar-client";
+
 
 export const Sidebar = async () => {
   const { user } = await getAuth();
 
-  if (!user) {
-    return <div className="w-19.5 bg-secondary/20" />;
-  }
+if (!user) {
+  return (
+    <div
+      className={cn(
+        "hidden md:block w-[--sidebar-width-icon]",
+        "border-r bg-secondary/20"
+      )}
+    />
+  );
+}
 
   return <SidebarClient />;
 };

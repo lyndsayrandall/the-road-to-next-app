@@ -1,69 +1,70 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense,
-         useState } from "react";
-import { cn } from "@/lib/utils";
-import { signInPath,
-         signUpPath } from "@/paths";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarSeparator,
+  useSidebar,
+} from "@/components/ui/sidebar";
+import { signInPath, signUpPath } from "@/paths";
 import { getActivePath } from "@/utils/get-active-path";
 import { navItems } from "../constants";
-import { SidebarItem } from "./sidebar-item";
 
-const SidebarClient = () => {
-
- 
+export const SidebarClient = () => {
   const pathName = usePathname();
+  const { setOpen } = useSidebar();
 
   const { activeIndex } = getActivePath(
     pathName,
     navItems.map((navItem) => navItem.href),
     [signInPath(), signUpPath()]
   );
-  const [isTransition, setTransition] = useState(false);
-  const [isOpen, setOpen] = useState(false);
-
-  const handleToggle = (open: boolean) => {
-    setTransition(true);
-    setOpen(open);
-    setTimeout(() => setTransition(false), 200);
-  };
 
   return (
-    <nav
-      className={cn(
-        "animate-sidebar-from-left",
-        "h-screen border-r pt-24",
-        isTransition && "duration-200",
-        isOpen ? "md:w-60 w-19.5" : "w-19.5"
-      )}
-      onMouseEnter={() => handleToggle(true)}
-      onMouseLeave={() => handleToggle(false)}
+    <Sidebar
+      collapsible="icon"
+      className="animate-sidebar-from-left pt-16"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
     >
-      <div className="px-3 py-2">
-        <nav className="space-y-2">
-          <Suspense
-            fallback={navItems.map((navItem) => (
-              <div
-                key={navItem.title}
-                className="h-9 w-full rounded-md bg-muted/40 animate-pulse"
-              />
-            ))}
-          >
-            {navItems.map((navItem, index) => (
-              <SidebarItem
-                key={navItem.title}
-                isOpen={isOpen}
-                isActive={activeIndex === index}
-                navItem={navItem}
-              />
-            ))}
-          </Suspense>
-        </nav>
-      </div>
-    </nav>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {navItems.map((navItem, index) => {
+                const isActive = activeIndex === index;
+
+                return (
+                  <div key={navItem.title}>
+                    {navItem.separator && <SidebarSeparator className="my-2" />}
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        render={<Link href={navItem.href} />}
+                        isActive={isActive}
+                        tooltip={navItem.title}
+                        className={isActive ? "font-bold" : undefined}
+                      >
+                        {navItem.icon}
+                        <span>{navItem.title}</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  </div>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
   );
 };
 
-export { SidebarClient };
+
 

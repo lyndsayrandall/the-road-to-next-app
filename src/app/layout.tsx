@@ -1,3 +1,5 @@
+
+
 import "./globals.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
@@ -5,12 +7,12 @@ import { Suspense } from "react";
 import { Header } from "@/components/header";
 import { Sidebar } from "@/components/sidebar/components/sidebar-server";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
 import { WindowSessionGuardSlot } from "@/features/auth/components/window-session-guard-slot";
 import { cn } from "@/lib/utils";
 
-
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,37 +30,50 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-
   return (
-    <html lang="en" 
-          className={cn("font-sans", inter.variable)}
-          suppressHydrationWarning >
-      <body className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}> 
+    <html
+      lang="en"
+      className={cn("font-sans", inter.variable)}
+      suppressHydrationWarning
+    >
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      >
         <ThemeProvider>
           <Suspense fallback={null}>
             <WindowSessionGuardSlot />
           </Suspense>
 
-          <Suspense fallback={<div className="h-16 border-b" />}>
-            <Header />
-         
-           <div className="flex h-screen overflow-hidden border-collapse">
+          <SidebarProvider defaultOpen={false}>
+            {/* 1. Sidebar sits as the first child inside SidebarProvider */}
+            <Suspense
+              fallback={
+                <div className="hidden md:block w-[--sidebar-width-icon] border-r bg-secondary/20" />
+              }
+            >
               <Sidebar />
+            </Suspense>
+
+            {/* 2. SidebarInset replaces your <div className="flex h-screen..."> */}
+            <SidebarInset className="flex h-screen flex-col overflow-hidden bg-secondary/20">
+              <Suspense fallback={<div className="h-16 border-b" />}>
+                <Header />
+              </Suspense>
+
               <main
                 className="
-                  min-h-screen flex-1
+                  min-h-0 flex-1
                   overflow-y-auto overflow-x-hidden
                   py-24 px-8
-                  bg-secondary/20
                   flex flex-col
                 "
               >
                 {children}
               </main>
-            </div>
-          </Suspense>
-          <Toaster expand= {true} />
-          
+            </SidebarInset>
+          </SidebarProvider>
+
+          <Toaster expand={true} />
         </ThemeProvider>
       </body>
     </html>
