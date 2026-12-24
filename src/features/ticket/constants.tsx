@@ -18,3 +18,11 @@ export const TICKET_STATUS_LABELS = {
                       IN_PROGRESS: "In Progress",
                       DONE: "Done" ,
                       };
+
+export const TICKET_SORT_OPTIONS = [
+            { sortKey: "createdAt", sortValue: "desc", label: "Created",  },
+            { sortKey: "updatedAt", sortValue: "desc", label: "Updated"},
+            { sortKey: "bounty", sortValue: "desc", label: "Bounty" },
+            { sortKey: "title", sortValue:"asc", label: "Title "},
+            { sortKey: "id", sortValue: "desc", label: "Ticket ID"}
+          ]

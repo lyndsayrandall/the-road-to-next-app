@@ -20,6 +20,7 @@ import { TicketWithUser } from "@/features/ticket/types";
 import { TicketMoreMenu } from "@/features/ticket/components/ticket-more-menu";
 import { getAuth } from "@/features/auth/queries/get-auth";
 import { isOwner } from "@/features/auth/utils/is-owner";
+import { cn } from "@/lib/utils";
 
 
 type TicketItemProps ={
@@ -84,15 +85,22 @@ const TicketItem = async ( {ticket, isDetail}: TicketItemProps) => {
               </p>
             </CardContent>
             <CardFooter className="flex justify-between">
-              <p className="text-sm text-muted-foreground">
-                {format(parse(ticket.deadline, "yyyy-MM-dd", new Date()), "dd/MM/yyyy")}
-                &nbsp;by&nbsp;
-                {ticket.user.name}
-              </p>
-              <p className="text-sm text-muted-foreground  tabular-nums">
-                {toCurrencyFromCent(ticket.bounty)}
-              </p>
-            </CardFooter>
+              <div className={cn("flex w-full flex-col gap-2",
+                                 "text-sm text-muted-foreground")}>
+                  {/* First line: Deadline & Bounty */}
+                  <div className="flex w-full items-center justify-between gap-4">
+                    <span>Deadline:  {format(parse(ticket.deadline, "yyyy-MM-dd", new Date()), "dd/MM/yyyy")}
+                                      &nbsp;by&nbsp;
+                                      {ticket.user.name}</span>
+                    <span className="text-right">Bounty: {toCurrencyFromCent(ticket.bounty)}</span>
+                  </div>     
+                {/* Second line: Created At (left) & Updated At (right) */}
+                  <div  className="flex w-full items-center justify-between gap-4 text-xs">
+                    <span>Created: {ticket.createdAt.toLocaleDateString()}</span>
+                    <span className="text-right">Updated: {ticket.updatedAt.toLocaleDateString()}</span>
+                  </div>
+                </div>
+              </CardFooter>
         </Card>
 
       <div className="flex flex-col gap-y-1">

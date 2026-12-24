@@ -5,6 +5,7 @@ import { Placeholder } from "@/components/placeholder";
 import { SearchInput } from "@/components/search-input";
 import { SortSelect } from "@/components/sort-select";
 import { cn } from "@/lib/utils";
+import { TICKET_SORT_OPTIONS } from "../constants";
 import { getTickets } from "../queries/get-tickets";
 import { ParsedSearchParams } from "../search-params";
 import { TicketItem } from "./ticket-item";
@@ -28,11 +29,7 @@ const TicketList = async ({ userId, searchParams }: TicketListProps) => {
       <div className="w-full max-w-[30%] flex gap-x-2 ">
         <SearchInput placeholder="Search tickets ..." />
         <SortSelect
-          options={[
-            { sortKey: "createdAt", sortValue: "desc", label: "Newest",  },
-            { sortKey: "bounty", sortValue: "desc", label: "Bounty" },
-            { sortKey: "title", sortValue:"asc", label: "Title "}
-          ]}
+          options={TICKET_SORT_OPTIONS}
         />
       </div>
 

@@ -48,6 +48,15 @@ export const getTickets = async (
         },
         (t) => t.createdAt.desc(),
       ]);
+    } else if (sortKey === 'updatedAT') {
+      query = query.orderBy([
+        (t) => (isAsc ? t.updatedAt.asc() : t.updatedAt.desc()),
+        (t) => t.id.desc(),
+      ]);    
+    } else if (sortKey === 'id') {
+      query = query.orderBy([
+        (t) => (isAsc ? t.id.asc() : t.id.desc()),
+        ]);    
     } else {
       query = query.orderBy([
         (t) => (isAsc ? t.createdAt.asc() : t.createdAt.desc()),
