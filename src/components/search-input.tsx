@@ -1,13 +1,10 @@
 "use client";
 
-import {LucideSearch,
-        LucideX } from "lucide-react";
-import type { Route } from "next";
-import { usePathname,
-         useRouter,
-         useSearchParams } from "next/navigation";
+import { LucideSearch, LucideX } from "lucide-react";
+import { useQueryState } from "nuqs";
 import { useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
+import { searchParser } from "@/features/ticket/search-params"; 
 import { Input } from "./ui/input";
 
 type SearchInputProps = {
@@ -15,25 +12,11 @@ type SearchInputProps = {
 };
 
 const SearchInput = ({ placeholder }: SearchInputProps) => {
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
-  const { replace } = useRouter();
-
-  const [value, setValue] = useState(searchParams.get("search") ?? "");
+  const [search, setSearch] = useQueryState("search", searchParser);
+  const [value, setValue] = useState(search);
 
   const updateUrl = useDebouncedCallback((term: string) => {
-    const params = new URLSearchParams(searchParams);
-
-    if (term) {
-      params.set("search", term);
-    } else {
-      params.delete("search");
-    }
-
-    const queryString = params.toString();
-    const url = (queryString ? `${pathname}?${queryString}` : pathname) as Route;
-
-    replace(url, { scroll: false });
+    setSearch(term);
   }, 250);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -44,14 +27,8 @@ const SearchInput = ({ placeholder }: SearchInputProps) => {
 
   const handleClear = () => {
     setValue("");
-    updateUrl.cancel(); // Cancel any pending debounced update
-    const params = new URLSearchParams(searchParams);
-    params.delete("search");
-
-    const queryString = params.toString();
-    const url = (queryString ? `${pathname}?${queryString}` : pathname) as Route;
-
-    replace(url, { scroll: false });
+    updateUrl.cancel();
+    setSearch("");
   };
 
   return (

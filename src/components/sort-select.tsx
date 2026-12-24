@@ -1,7 +1,8 @@
 "use client";
 
-import { Route } from "next";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
+import { useQueryState } from "nuqs"
+import { sortParser } from "@/features/ticket/search-params";
 import {
   Select,
   SelectContent,
@@ -16,34 +17,24 @@ type Option = {
 };
 
 type SortSelectProps = {
-  defaultValue?: string;
+  
   options: Option[];
 };
 
-const SortSelect = ({ defaultValue, options }: SortSelectProps) => {
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
-  const { replace } = useRouter();
+const SortSelect = ({  options }: SortSelectProps) => {
+
+  const [sort, setSort] = useQueryState("sort", sortParser);
 
   const handleSort = (value: string | null) => {
-    const params = new URLSearchParams(searchParams);
+    setSort(value)
 
-    if (!value || value === defaultValue) {
-      params.delete("sort");
-    } else {
-      params.set("sort", value);
-    }
-
-    const query = params.toString();
-    const url = (query ? `${pathname}?${query}` : pathname) as Route;
-
-    replace(url, { scroll: false });
+   
   };
 
   return (
     <Select
       onValueChange={handleSort}
-      value={searchParams.get("sort")?.toString() || defaultValue}
+      value={sort}
     >
       <SelectTrigger>
         <SelectValue />

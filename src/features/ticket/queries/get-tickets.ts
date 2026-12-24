@@ -41,12 +41,12 @@ export const getTickets = async (
     }
 
     const tickets = await query.all();
-    console.log("First Char",
-              tickets.map((t) => ({
-                title: JSON.stringify(t.title),
-                firstCharCode: t.title.charCodeAt(0),
-              }))
-            );
+    // console.log("First Char",
+    //           tickets.map((t) => ({
+    //             title: JSON.stringify(t.title),
+    //             firstCharCode: t.title.charCodeAt(0),
+    //           }))
+    //         );
 
 
     return tickets as TicketWithUser[];
