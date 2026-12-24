@@ -1,3 +1,5 @@
+
+
 import { io } from 'next/cache';
 import { getDb } from '@/prisma/db';
 import { ParsedSearchParams } from '../search-params';
@@ -29,16 +31,30 @@ export const getTickets = async (
       query = query.where((t) => t.title.ilike(`%${searchTerm}%`));
     }
 
-    // 3. Dynamic sorting (defaults to createdAt desc)
-    if (searchParams.sort === 'bounty') {
-      query = query.orderBy((t) => t.bounty.desc());
-    } else if (searchParams.sort === 'title_alpha') {
-      query = query.orderBy((t, { fns }) =>
-        fns.raw`LOWER(${t.title})`.returns('pg/text@1').asc()
-      );
+    // 3. Dynamic sorting using sortKey and sortValue ('asc' | 'desc')
+    const { sortKey, sortValue } = searchParams;
+    const isAsc = sortValue === 'asc';
+
+    if (sortKey === 'bounty') {
+      query = query.orderBy([
+        (t) => (isAsc ? t.bounty.asc() : t.bounty.desc()),
+        (t) => t.createdAt.desc(),
+      ]);
+    } else if (sortKey === 'title') {
+      query = query.orderBy([
+        (t, { fns }) => {
+          const lowerTitle = fns.raw`LOWER(${t.title})`.returns('pg/text@1');
+          return isAsc ? lowerTitle.asc() : lowerTitle.desc();
+        },
+        (t) => t.createdAt.desc(),
+      ]);
     } else {
-      query = query.orderBy((t) => t.createdAt.desc());
+      query = query.orderBy([
+        (t) => (isAsc ? t.createdAt.asc() : t.createdAt.desc()),
+        (t) => t.id.desc(),
+      ]);
     }
+
 
     const tickets = await query.all();
     // console.log("First Char",
