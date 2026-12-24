@@ -1,3 +1,7 @@
+
+
+
+import { SearchParams } from "nuqs/server";
 import { Suspense } from "react";
 import { CardCompact } from "@/components/card-compact";
 import { Heading } from "@/components/heading";
@@ -6,32 +10,37 @@ import { AuthGuard } from "@/features/auth/components/auth-guard";
 import { getAuth } from "@/features/auth/queries/get-auth";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
-import { SearchParams } from "@/features/ticket/search-params";
+import { searchParamsCache } from "@/features/ticket/search-params";
 import { getBaseUrl } from "@/utils/url";
 
 type TicketsPageProps = {
   searchParams: Promise<SearchParams>;
 };
 
-  async function UserTicketList({
+export async function UserTicketList({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  const [{ user }, resolvedSearchParams] = await Promise.all([
+    getAuth(),
     searchParams,
-  }: {
-    searchParams: Promise<SearchParams>;
-  }) {
-    const [{ user }, resolvedSearchParams] = await Promise.all([
-      getAuth(),
-      searchParams,
-    ]);
+  ]);
 
-    return (
-      <Suspense
-        key={JSON.stringify(resolvedSearchParams)}
-        fallback={<Spinner />}
-      >
-        <TicketList userId={user?.id} searchParams={resolvedSearchParams} />
-      </Suspense>
-    );
-  }
+  const parsedSearchParams = searchParamsCache.parse(resolvedSearchParams);
+
+  return (
+    <Suspense
+      key={JSON.stringify(parsedSearchParams)}
+      fallback={<Spinner />}
+    >
+      <TicketList
+        userId={user?.id}
+        searchParams={parsedSearchParams}
+      />
+    </Suspense>
+  );
+}
 
 const TicketsPage = ({ searchParams }: TicketsPageProps) => {
   console.log(getBaseUrl());

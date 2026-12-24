@@ -1,8 +1,9 @@
+import { SearchParams } from "nuqs/server";
 import { Suspense } from "react";
 import { Heading } from "@/components/heading";
 import { Spinner } from "@/components/spinner";
 import { TicketList } from "@/features/ticket/components/ticket-list";
-import { SearchParams } from "@/features/ticket/search-params";
+import { searchParamsCache } from "@/features/ticket/search-params";
 
 type HomePageProps = {
   searchParams: Promise<SearchParams>;
@@ -13,8 +14,9 @@ async function PublicTicketList({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
-  return <TicketList searchParams={await searchParams} />;
-}
+  return (
+    <TicketList searchParams={searchParamsCache.parse(await searchParams)} />);
+};
 
 const HomePage = ({ searchParams }: HomePageProps) => {
   return (

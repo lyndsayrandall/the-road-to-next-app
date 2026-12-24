@@ -1,6 +1,12 @@
 
+import { createSearchParamsCache,
+         parseAsString } from "nuqs/server";
 
-export type SearchParams = {
-  search: string | string[] | undefined;
-  sort: string | string[] | undefined;
-};
+export const searchParamsCache = createSearchParamsCache({
+  search: parseAsString.withDefault(""),
+  sort: parseAsString.withDefault("Newest"),
+});
+
+export type ParsedSearchParams = Awaited<
+  ReturnType<typeof searchParamsCache.parse>
+  >;

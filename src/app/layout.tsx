@@ -3,6 +3,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Suspense } from "react";
 import { Header } from "@/components/header";
 import { Sidebar } from "@/components/sidebar/components/sidebar-server";
@@ -39,42 +40,40 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       >
-        <ThemeProvider>
-          <Suspense fallback={null}>
-            <WindowSessionGuardSlot />
-          </Suspense>
-
-          <SidebarProvider defaultOpen={false}>
-            {/* 1. Sidebar sits as the first child inside SidebarProvider */}
-            <Suspense
-              fallback={
-                <div className="hidden md:block w-[--sidebar-width-icon] border-r bg-secondary/20" />
-              }
-            >
-              <Sidebar />
+        <NuqsAdapter>
+          <ThemeProvider>
+            <Suspense fallback={null}>
+              <WindowSessionGuardSlot />
             </Suspense>
 
-            {/* 2. SidebarInset replaces your <div className="flex h-screen..."> */}
-            <SidebarInset className="flex h-screen flex-col overflow-hidden bg-secondary/20">
-              <Suspense fallback={<div className="h-16 border-b" />}>
-                <Header />
+            <SidebarProvider defaultOpen={false}>
+              {/* 1. Sidebar sits as the first child inside SidebarProvider */}
+              <Suspense
+                fallback={
+                  <div className="hidden md:block w-[--sidebar-width-icon] border-r bg-secondary/20" />
+                }
+              >
+                <Sidebar />
               </Suspense>
 
-              <main
-                className="
-                  min-h-0 flex-1
-                  overflow-y-auto overflow-x-hidden
-                  py-24 px-8
-                  flex flex-col
-                "
-              >
-                {children}
-              </main>
-            </SidebarInset>
-          </SidebarProvider>
+              {/* 2. SidebarInset replaces your <div className="flex h-screen..."> */}
+              <SidebarInset className="flex h-screen flex-col overflow-hidden bg-secondary/20">
+                <Suspense fallback={<div className="h-16 border-b" />}>
+                  <Header />
+                </Suspense>
 
-          <Toaster expand={true} />
-        </ThemeProvider>
+                <main
+                  className={cn( "flex flex-col flex-1 min-h-0",
+                                 "overflow-y-auto overflow-x-hidden",
+                                 "py-24 px-8"
+                              )}>
+                  {children}
+                </main>
+              </SidebarInset>
+            </SidebarProvider>
+            <Toaster expand={true} />
+          </ThemeProvider>
+        </NuqsAdapter>
       </body>
     </html>
   );
