@@ -2,13 +2,13 @@
 
 
 import { Placeholder } from "@/components/placeholder";
-import { SearchInput } from "@/components/search-input";
-import { SortSelect } from "@/components/sort-select";
 import { cn } from "@/lib/utils";
 import { TICKET_SORT_OPTIONS } from "../constants";
 import { getTickets } from "../queries/get-tickets";
 import { ParsedSearchParams } from "../search-params";
 import { TicketItem } from "./ticket-item";
+import { TicketSearchInput } from "./ticket-search-input";
+import { TicketSortSelect } from "./ticket-sort-select";
 
 
 type TicketListProps = {
@@ -27,8 +27,8 @@ const TicketList = async ({ userId, searchParams }: TicketListProps) => {
                          "animate-fade-from-top"
                         )}>
       <div className="w-full max-w-[30%] flex gap-x-2 ">
-        <SearchInput placeholder="Search tickets ..." />
-        <SortSelect
+        <TicketSearchInput placeholder="Search tickets ..." />
+        <TicketSortSelect
           options={TICKET_SORT_OPTIONS}
         />
       </div>

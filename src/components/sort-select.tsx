@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { useQueryStates } from "nuqs";
 import { sortOptions,
          sortParser } from "@/features/ticket/search-params";
 import { Button } from "./ui/button";
@@ -15,20 +14,28 @@ import { Tooltip,
          TooltipProvider,
          TooltipTrigger,} from "./ui/tooltip";
 
-type Option = {
+export type SortSelectOption = {
   sortKey: string;
   sortValue: string;
   label: string;
 };
 
-type SortSelectProps = {
-  options: Option[];
+type SortObject = {
+  sortKey: string;
+  sortValue: string;
 };
 
-const SortSelect = ({ options }: SortSelectProps) => {
-  const [sort, setSort] = useQueryStates(sortParser, sortOptions);
 
-  const isAscending = sort.sortValue === "asc";
+type SortSelectProps = {
+  value: SortObject;
+  onChange: (sort: SortObject) => void;
+  options: SortSelectOption[];
+};
+
+const SortSelect = ({ value, onChange, options }: SortSelectProps) => {
+  
+
+  const isAscending = value.sortValue === "asc";
   const nextDirectionLabel = isAscending ? "Sort descending" : "Sort ascending";
 
   const handleSortKey = (sortKey: string | null) => {
@@ -37,14 +44,15 @@ const SortSelect = ({ options }: SortSelectProps) => {
     const defaultSortValue =
       options.find((option) => option.sortKey === sortKey)?.sortValue ?? "desc";
 
-    setSort({
+    onChange({
       sortKey,
-      sortValue: sort.sortValue || defaultSortValue,
+      sortValue: value.sortValue || defaultSortValue,
     });
   };
 
   const handleToggleSortValue = () => {
-    setSort({
+    onChange({
+      ...value,
       sortValue: isAscending ? "desc" : "asc",
     });
   };
@@ -59,7 +67,7 @@ const SortSelect = ({ options }: SortSelectProps) => {
     <TooltipProvider>
       <div className="flex items-center gap-1">
         <Select onValueChange={handleSortKey}
-                value={sort.sortKey}
+                value={value.sortKey}
                 items={selectItems}>
           <SelectTrigger>
             <SelectValue />

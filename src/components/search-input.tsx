@@ -1,51 +1,53 @@
 "use client";
 
 import { LucideSearch, LucideX } from "lucide-react";
-import { useQueryState } from "nuqs";
 import { useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
-import { searchParser } from "@/features/ticket/search-params"; 
+import { cn } from "@/lib/utils";
 import { Input } from "./ui/input";
 
 type SearchInputProps = {
+  value: string;
+  onChange:(value:string) => void;
   placeholder: string;
 };
 
-const SearchInput = ({ placeholder }: SearchInputProps) => {
-  const [search, setSearch] = useQueryState("search", searchParser);
-  const [value, setValue] = useState(search);
+const SearchInput = ({ value, onChange, placeholder }: SearchInputProps) => {
+  const [localValue, setLocalValue] = useState(value);
 
-  const updateUrl = useDebouncedCallback((term: string) => {
-    setSearch(term);
+  const handleDebouncedChange = useDebouncedCallback((term: string) => {
+    onChange(term);
   }, 250);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const nextValue = event.target.value;
-    setValue(nextValue);
-    updateUrl(nextValue);
+    setLocalValue(nextValue);
+    handleDebouncedChange(nextValue);
   };
 
   const handleClear = () => {
-    setValue("");
-    updateUrl.cancel();
-    setSearch("");
+    setLocalValue("");
+    handleDebouncedChange.cancel();
+    onChange("");
   };
 
   return (
     <div className="relative flex items-center">
-      <LucideSearch className="text-muted-foreground pointer-events-none absolute left-3 h-4 w-4" />
+      <LucideSearch className={cn("text-muted-foreground ",
+                            " pointer-events-none absolute left-3 h-4 w-4")} />
       <Input
         value={value}
         placeholder={placeholder}
         onChange={handleChange}
         className="px-9"
       />
-      {value && (
+      {localValue && (
         <button
           type="button"
           onClick={handleClear}
           aria-label="Clear search"
-          className="text-muted-foreground hover:text-foreground absolute right-3"
+          className={cn("text-muted-foreground ",
+                        "hover:text-foreground absolute right-3")}
         >
           <LucideX className="h-4 w-4" />
         </button>
