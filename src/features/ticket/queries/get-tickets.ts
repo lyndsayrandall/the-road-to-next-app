@@ -1,12 +1,23 @@
+
+
+
 import { io } from 'next/cache';
 import { getDb } from '@/prisma/db';
 import { ParsedSearchParams } from '../search-params';
 import { TicketWithUser } from '../types';
 
+export type GetTicketsResult = {
+  list: TicketWithUser[];
+  metadata: {
+    count: number;
+    hasNextPage: boolean;
+  };
+};
+
 export const getTickets = async (
   userId: string | undefined,
   searchParams: ParsedSearchParams
-):  Promise<TicketWithUser[]> => {
+): Promise<GetTicketsResult> => { // result list metadat
   // Must be outside try/catch so Next.js can intercept the prerender bailout
   await io();
 
@@ -71,28 +82,31 @@ export const getTickets = async (
 
     // 6. Apply pagination (skip -> offset, take -> limit)
     query = query.offset(skip).limit(take);
-    const tickets = await query.all();
-    return tickets as TicketWithUser[];
 
-    // // 7. Execute list and count in parallel
-    // const [tickets, matchingIds] = await Promise.all([
-    //   query.all(),
-    //   countQuery.all(),
-    // ]);
+    // 7. Execute list and count in parallel
+    const [tickets, matchingIds] = await Promise.all([
+      query.all(),
+      countQuery.all(),
+    ]);
 
-    // const count = matchingIds.length;
+    const count = matchingIds.length;
 
-    // return {
-    //   list: tickets as TicketWithUser[],
-    //   metadata: {
-    //     count,
-    //     hasNextPage: count > skip + take,
-    //   },
-    // };
+    return {
+      list: tickets as TicketWithUser[],
+      metadata: {
+        count,
+        hasNextPage: count > skip + take,
+      },
+    };
   } catch (error) {
     console.error('Failed to fetch tickets:', error);
-    console.error('Failed to fetch tickets:', error);
-    return [];
+    return {
+      list: [],
+      metadata: {
+        count: 0,
+        hasNextPage: false,
+      },
+    };
   }
 };
 

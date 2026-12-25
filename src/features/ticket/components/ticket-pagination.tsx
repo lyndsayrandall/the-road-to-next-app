@@ -4,11 +4,19 @@ import { useQueryStates } from "nuqs";
 import { Pagination } from "@/components/pagination";
 import { paginationOptions, paginationParser } from "../search-params";
 
+
 type TicketPaginationProps = {
+  paginatedTicketMetadata: {
+    count: number;
+    hasNextPage: boolean;
+
+  };
   className?: string;
 };
 
-const TicketPagination = ({ className }: TicketPaginationProps) => {
+const TicketPagination = (
+  { paginatedTicketMetadata,className }: TicketPaginationProps) => {
+
   const [pagination, setPagination] = useQueryStates(
     paginationParser,
     paginationOptions
@@ -19,6 +27,8 @@ const TicketPagination = ({ className }: TicketPaginationProps) => {
       pagination={pagination}
       onPagination={setPagination}
       className={className}
+      paginatedMetadata={paginatedTicketMetadata}
+      
     />
   );
 };

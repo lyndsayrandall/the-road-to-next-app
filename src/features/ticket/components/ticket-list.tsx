@@ -21,7 +21,10 @@ type TicketListProps = {
 
 const TicketList = async ({ userId, searchParams }: TicketListProps) => {
 
-  const tickets = await getTickets(userId, searchParams);
+  const { list: tickets, metadata: ticketMetadata } = await getTickets(
+    userId,
+    searchParams
+  );
 
   return (
     <div className={cn( "flex-1 flex flex-col items-center",
@@ -45,7 +48,8 @@ const TicketList = async ({ userId, searchParams }: TicketListProps) => {
       )}
 
     {/* Pagination Container */}
-      <TicketPagination className="max-w-lg" />
+      <TicketPagination paginatedTicketMetadata={ticketMetadata}
+                        className="max-w-lg" />
 
 
     </div>

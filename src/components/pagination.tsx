@@ -10,18 +10,31 @@ type PaginationProps = {
   pagination: PageAndSize;
   onPagination: (pagination: PageAndSize) => void;
   className?: string;
+  paginatedMetadata: {
+    count: number;
+    hasNextPage: boolean;
+  };
 };
 
 const Pagination = ({
   pagination,
   onPagination,
   className,
+  paginatedMetadata: { count, hasNextPage },
 }: PaginationProps) => {
   const startOffset = pagination.page * pagination.size + 1;
   const endOffset = startOffset - 1 + pagination.size;
+  const actualEndOffset = Math.min(endOffset, count);
 
-  // TODO
-  const label = `${startOffset}-${endOffset} of X`;
+  let label = '';
+
+  if (count === 0) {
+    label = '0 of 0';
+  } else if (startOffset === actualEndOffset) {
+    label = `${count} of ${count}`;
+  } else {
+    label = `${startOffset}-${actualEndOffset} of ${count}`;
+  }
 
   const handlePreviousPage = () => {
     onPagination({ ...pagination, page: pagination.page - 1 });
@@ -46,8 +59,7 @@ const Pagination = ({
     <Button
       variant="outline"
       size="sm"
-      // TODO
-      // disabled={false}
+      disabled={!hasNextPage}
       onClick={handleNextPage}
     >
       Next

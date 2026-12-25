@@ -1,11 +1,13 @@
 "use client";
 
-
-
-
 import { useQueryStates } from "nuqs";
 import { SortSelect, SortSelectOption } from "@/components/sort-select";
-import { sortOptions, sortParser } from "../search-params";
+import {
+  paginationOptions,
+  paginationParser,
+  sortOptions,
+  sortParser,
+} from "../search-params";
 
 type TicketSortSelectProps = {
   options: SortSelectOption[];
@@ -13,8 +15,17 @@ type TicketSortSelectProps = {
 
 const TicketSortSelect = ({ options }: TicketSortSelectProps) => {
   const [sort, setSort] = useQueryStates(sortParser, sortOptions);
+  const [, setPagination] = useQueryStates(
+    paginationParser,
+    paginationOptions
+  );
 
-  return <SortSelect value={sort} onChange={setSort} options={options} />;
+  const handleSort = (value: typeof sort) => {
+    setSort(value);
+    setPagination({ page: 0 });
+  };
+
+  return <SortSelect value={sort} onChange={handleSort} options={options} />;
 };
 
 export { TicketSortSelect };

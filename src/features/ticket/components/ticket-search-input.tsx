@@ -2,9 +2,11 @@
 
 
 
-import { useQueryState } from "nuqs";
+import { useQueryState ,useQueryStates } from "nuqs";
 import { SearchInput } from "@/components/search-input";
-import { searchParser } from "../search-params";
+import { paginationOptions,
+         paginationParser,
+         searchParser } from "../search-params";
 
 type SearchInputProps = {
   placeholder: string;
@@ -12,11 +14,21 @@ type SearchInputProps = {
 
 const TicketSearchInput = ({ placeholder }: SearchInputProps) => {
   const [search, setSearch] = useQueryState("search", searchParser);
+  const [, setPagination] = useQueryStates(
+    paginationParser,
+    paginationOptions
+  );
+
+
+    const handleSearch = (value: string) => {
+    setSearch(value);
+    setPagination({ page: 0 });
+  };
 
   return (
     <SearchInput
       value={search}
-      onChange={setSearch}
+      onChange={handleSearch}
       placeholder={placeholder}
     />
   );
