@@ -2,11 +2,13 @@
 
 
 import { Placeholder } from "@/components/placeholder";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { TICKET_SORT_OPTIONS } from "../constants";
 import { getTickets } from "../queries/get-tickets";
 import { ParsedSearchParams } from "../search-params";
 import { TicketItem } from "./ticket-item";
+import { TicketPagination } from "./ticket-pagination";
 import { TicketSearchInput } from "./ticket-search-input";
 import { TicketSortSelect } from "./ticket-sort-select";
 
@@ -26,11 +28,14 @@ const TicketList = async ({ userId, searchParams }: TicketListProps) => {
                          "gap-y-4",
                          "animate-fade-from-top"
                         )}>
-      <div className="w-full max-w-[30%] flex gap-x-2 ">
-        <TicketSearchInput placeholder="Search tickets ..." />
-        <TicketSortSelect
-          options={TICKET_SORT_OPTIONS}
-        />
+      {/* Search & Sort: full width aligned with TicketItem outer edges */}
+      <div className="w-full max-w-lg flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <div className="flex-1">
+          <TicketSearchInput placeholder="Search tickets ..." />
+        </div>
+        <div className="shrink-0">
+          <TicketSortSelect options={TICKET_SORT_OPTIONS} />
+        </div>
       </div>
 
       {tickets.length ? (
@@ -38,6 +43,11 @@ const TicketList = async ({ userId, searchParams }: TicketListProps) => {
       ) : (
         <Placeholder label="No tickets found" />
       )}
+
+    {/* Pagination Container */}
+      <TicketPagination className="max-w-lg" />
+
+
     </div>
   );
 };

@@ -61,8 +61,8 @@ const TicketItem = async ( {ticket, isDetail}: TicketItemProps) => {
 
     return(
       <div className={clsx("w-full flex gap-x-1", {
-        "max-w-[40%]": isDetail,
-        "max-w-[30%]": !isDetail,
+        "max-w-2xl": isDetail,
+        "max-w-lg": !isDetail,
       })}>
         <Card key={ticket.id}  className = "w-full ">
           <CardHeader>
