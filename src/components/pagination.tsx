@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 
 type PageAndSize = {
   page: number;
@@ -40,6 +41,15 @@ const Pagination = ({
     onPagination({ ...pagination, page: pagination.page - 1 });
   };
 
+  const handleChangeSize = (size: string | null) => {
+    if (!size) return;
+
+    onPagination({
+      page: 0,
+      size: Number(size),
+    });
+  };
+
   const handleNextPage = () => {
     onPagination({ ...pagination, page: pagination.page + 1 });
   };
@@ -66,6 +76,25 @@ const Pagination = ({
     </Button>
   );
 
+  const sizeButton = (
+    <Select
+      onValueChange={handleChangeSize}
+      value={pagination.size.toString()}
+    >
+      <SelectTrigger className="h-[36px]">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="3">3</SelectItem>
+        <SelectItem value="5">5</SelectItem>
+        <SelectItem value="10">10</SelectItem>
+        <SelectItem value="25">25</SelectItem>
+        <SelectItem value="50">50</SelectItem>
+        <SelectItem value="100">100</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+
   return (
     <div
       className={cn(
@@ -77,6 +106,7 @@ const Pagination = ({
     >
       <p className="text-sm text-muted-foreground">{label}</p>
       <div className="flex gap-x-2">
+        {sizeButton}
         {previousButton}
         {nextButton}
       </div>
