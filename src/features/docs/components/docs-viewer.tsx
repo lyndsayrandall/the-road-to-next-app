@@ -1,13 +1,27 @@
 "use client";
 
 import { LucideExternalLink } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 type DocPath = "/docs/index.html" | "/docs-ui/index.html";
 
 export function DocsViewer() {
   const [activeDoc, setActiveDoc] = useState<DocPath>("/docs/index.html");
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  const handleIframeLoad = () => {
+    const doc = iframeRef.current?.contentDocument;
+    if (!doc) return;
+
+    doc.addEventListener("click", (event) => {
+      const anchor = (event.target as HTMLElement)?.closest("a");
+      if (anchor?.href.startsWith("https://github.com")) {
+        event.preventDefault();
+        window.location.href = anchor.href;
+      }
+    });
+  };
 
   return (
     <div className="flex h-[calc(100vh-5rem)] flex-col overflow-hidden rounded-lg border bg-background">
@@ -40,11 +54,14 @@ export function DocsViewer() {
       </div>
 
       <iframe
+        ref={iframeRef}
         key={activeDoc}
         src={activeDoc}
         title="Project Documentation"
+        onLoad={handleIframeLoad}
         className="w-full flex-1 border-0"
       />
     </div>
   );
 }
+
