@@ -51,6 +51,8 @@ info.txt
 *.cursor
 *.devin
 *.next
+*.vscode
+
 
 # TypeDoc generated documentation
 /public/docs

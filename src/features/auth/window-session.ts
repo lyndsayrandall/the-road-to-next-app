@@ -1,3 +1,7 @@
+/**
+ * @module the-road-to-next-app\src\features\auth\window-session.ts
+ * Short description of what this file does.
+ */
 
 
 export const WINDOW_MARKER_KEY = "active-app-window";

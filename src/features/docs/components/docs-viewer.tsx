@@ -1,5 +1,18 @@
-"use client";
+/**
+ * @module the-road-to-next-app\src\features\docs\components\docs-viewer.tsx
+ * The user function to view the generated documents in the application.
+ *
+ * Author: Author
+ * Created at: 26/12/2026 13:12
+ * Updated at: 26/12/2026 13:24
+ * Version: 1.0.0
+ */
 
+
+
+
+"use client";
+// Import dependencies
 import { LucideExternalLink } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
