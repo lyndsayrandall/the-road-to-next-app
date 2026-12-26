@@ -4,6 +4,7 @@ export const ALL_ROUTES = [
   "/account/password",
   "/account/profile",
   "/account/profile/edit",
+  "/admin/docs",
   "/forgot-password",
   "/sign-in",
   "/sign-up",

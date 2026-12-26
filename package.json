@@ -5,13 +5,17 @@
   "scripts": {
     "generate:routes": "node scripts/generate-routes.mts",
     "dev": "npm run generate:routes && next dev",
-    "build": "npm run generate:routes && prisma contract emit && next build",
+    "prebuild": "npm run generate:routes && npm run docs:all && prisma contract emit",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "lint-fix": "eslint --fix",
     "type": "tsc --noEmit",
     "contract:emit": "prisma contract emit",
-    "db:seed": "tsx src/prisma/seed.ts"
+    "db:seed": "tsx src/prisma/seed.ts",
+    "docs": "typedoc",
+    "docs:ui": "typedoc --entryPoints src/components/ui --exclude \"\" --out public/docs-ui",
+    "docs:all": "npm run docs && npm run docs:ui"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -62,6 +66,8 @@
     "prisma": "^8.0.0-rc.45",
     "tailwindcss": "4.3.5",
     "tsx": "^4.23.16",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-missing-exports": "^4.1.4",
     "typescript": "^6.0.3"
   },
   "allowScripts": {

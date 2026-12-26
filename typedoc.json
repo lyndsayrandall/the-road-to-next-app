@@ -1,0 +1,23 @@
+
+
+{
+  "$schema": "./node_modules/typedoc/typedoc-config.schema.json",
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "out": "public/docs",
+  "plugin": ["typedoc-plugin-missing-exports"],
+  "exclude": [
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/node_modules/**",
+    "src/components/ui/**",
+    "src/generated/**"
+  ],
+  "gitRevision": "main",
+  "highlightLanguages": ["ts", "tsx", "js", "jsx", "json", "bash"],
+  "validation": {
+    "notExported": false,
+    "invalidLink": false
+  },
+  "readme": "none"
+}

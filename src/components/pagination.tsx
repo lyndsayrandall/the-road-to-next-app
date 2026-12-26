@@ -1,6 +1,10 @@
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { Select,
+         SelectContent,
+         SelectItem, 
+         SelectTrigger, 
+         SelectValue } from "./ui/select";
 
 type PageAndSize = {
   page: number;
@@ -81,7 +85,11 @@ const Pagination = ({
       onValueChange={handleChangeSize}
       value={pagination.size.toString()}
     >
-      <SelectTrigger className="h-[36px]">
+      <SelectTrigger
+        size="sm"
+        className="h-8"
+        render={<Button variant="outline" size="sm" />}
+      >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

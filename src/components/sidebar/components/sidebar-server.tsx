@@ -19,5 +19,5 @@ if (!user) {
   );
 }
 
-  return <SidebarClient />;
+  return <SidebarClient isAuthenticated={Boolean(user)} />;
 };

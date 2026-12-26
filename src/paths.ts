@@ -24,3 +24,6 @@ export const accountProfilePath = () :Route => "/account/profile";
 export const accountPasswordPath = () :Route => "/account/password";
 export const userEditProfilePath = () : Route => "/account/profile/edit";
 
+export const adminDocsPath = () : Route => "/admin/docs" as const;
+
+

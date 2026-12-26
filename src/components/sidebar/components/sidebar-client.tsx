@@ -1,10 +1,12 @@
 "use client";
 
+import { LucideFileCode } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarMenu,
@@ -13,11 +15,15 @@ import {
   SidebarSeparator,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { signInPath, signUpPath } from "@/paths";
+import { adminDocsPath, signInPath, signUpPath } from "@/paths";
 import { getActivePath } from "@/utils/get-active-path";
 import { navItems } from "../constants";
 
-export const SidebarClient = () => {
+type SidebarClientProps = {
+  isAuthenticated?: boolean;
+};
+
+export const SidebarClient = ({ isAuthenticated = false }: SidebarClientProps) => {
   const pathName = usePathname();
   const { setOpen } = useSidebar();
 
@@ -26,6 +32,8 @@ export const SidebarClient = () => {
     navItems.map((navItem) => navItem.href),
     [signInPath(), signUpPath()]
   );
+
+  const isDocsActive = pathName.startsWith(adminDocsPath());
 
   return (
     <Sidebar
@@ -62,9 +70,25 @@ export const SidebarClient = () => {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+
+      {isAuthenticated && (
+        <SidebarFooter>
+          <SidebarSeparator className="my-1" />
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                render={<Link href={adminDocsPath()} />}
+                isActive={isDocsActive}
+                tooltip="Project Docs"
+                className={isDocsActive ? "font-bold" : undefined}
+              >
+                <LucideFileCode />
+                <span>Project Docs</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+      )}
     </Sidebar>
   );
 };
-
-
-
