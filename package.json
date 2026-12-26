@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "generate:routes": "node scripts/generate-routes.mts",
-    "dev": "npm run generate:routes && next dev",
-     "prebuild": "npm run generate:routes && npx next typegen && npm run docs:all && prisma contract emit",
+    "dev": "npm run generate:routes && npm run docs:all && next dev",
+    "prebuild": "npm run generate:routes && npx next typegen && npm run docs:all && prisma contract emit",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
