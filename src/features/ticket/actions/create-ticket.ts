@@ -1,35 +1,54 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { ticketsPath } from "@/paths";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import {
+  ActionState,
+  fromErrorToActionState,
+  toActionState,
+} from "@/components/form/utils/to-action-state";
+import { getAuth } from "@/features/auth/queries/get-auth";
+import { signInPath, ticketsPath } from "@/paths";
 import { getDb } from "@/prisma/db";
 
+const createTicketSchema = z.object({
+  title: z.string().min(1).max(100),
+  content: z.string().min(1).max(1024),
+  deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Is required"),
+  bounty: z.coerce.number().positive(),
+});
 
-export const createTicket = async ( formData: FormData) => {
+export const createTicket = async (
+  _actionState: ActionState,
+  formData: FormData
+) => {
+  const { user } = await getAuth();
 
-    const title = formData.get("title") as string;
-    const content = formData.get("content") as string; 
-    const deadline = formData.get("deadline") as string;
-    const bounty = Number(formData.get("bounty"));
-    // const rawBounty = formData.get("bounty");
-    // const bounty = typeof rawBounty === "string" ? parseInt(rawBounty, 10) : 0;  
+  if (!user) {
+    redirect(signInPath());
+  }
 
-    console.log("Created ticket:", { title, content });
-    
-    try{
-        const db = await getDb();
-        const roleDb =  db.asServiceRole(); // Or db.asAnon() / db.asUser(jwt)
-        await roleDb.orm.public.Ticket.create({
-            title,
-            content,
-            deadline,
-            bounty
-        });
-    } catch (error) {
-           console.log(`${error} `);
-    }
-    
-    revalidatePath(ticketsPath());
-    
-    
-}; // EOFn
+  try {
+    const db = await getDb();
+    const roleDb = db.asServiceRole();
+
+    const data = createTicketSchema.parse({
+      title: formData.get("title"),
+      content: formData.get("content"),
+      deadline: formData.get("deadline"),
+      bounty: Math.round(Number(formData.get("bounty")) * 100),
+    });
+
+    await roleDb.orm.public.Ticket.create({
+      ...data,
+      userId: user.id,
+    });
+  } catch (error) {
+    return fromErrorToActionState(error, formData);
+  }
+
+  revalidatePath(ticketsPath());
+
+  return toActionState("SUCCESS", "Ticket Created");
+};

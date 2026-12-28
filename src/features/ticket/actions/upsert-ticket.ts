@@ -17,6 +17,7 @@ import { getDb } from "@/prisma/db";
 const upsertTicketSchema = z.object({
   title: z.string().min(1).max(100),
   content: z.string().min(1).max(1024),
+  status: z.enum(["OPEN", "IN_PROGRESS", "DONE"]).default("OPEN"),
   deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Is required"),
   bounty: z.coerce.number().positive(),
 });
@@ -58,17 +59,16 @@ export const upsertTicket = async (
       bounty: bountyCents,
     });
 
-    await roleDb.orm.public.Ticket.upsert({
-      create: {
-        ...(ticketId ? { id: ticketId } : {}),
+    if (ticketId) {
+      await roleDb.orm.public.Ticket
+        .where({ id: ticketId })
+        .updateFirst(data);
+    } else {
+      await roleDb.orm.public.Ticket.create({
         ...data,
         userId: user.id,
-      },
-      update: data,
-      conflictOn: {
-        id: ticketId ?? 0,
-      },
-    });
+      });
+    }
   } catch (error) {
     return fromErrorToActionState(error, formData);
   }
