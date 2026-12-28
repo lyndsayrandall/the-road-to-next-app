@@ -1,13 +1,11 @@
-// use prisma-8
-
-capabilities {
-  +postgres17
-  +postgresDriver
-}
+// use prisma-8 
+capabilities { +postgres17 +postgresDriver }
 
 model User {
   id            String           @id
   name          String
+  firstName     String?
+  lastName      String?
   username      String?          @unique
   email         String           @unique
   emailVerified Boolean          @default(false)
@@ -17,6 +15,7 @@ model User {
   sessions      Session[]
   accounts      Account[]
   tickets       Ticket[]
+  comments      Comment[]
 
   @@rls
   @@map("user")
@@ -82,11 +81,33 @@ model Ticket {
   deadline  String
   bounty    Int
   userId    String
-  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+  comments  Comment[]
 
   @@rls
   @@index([userId])
   @@map("tickets")
+}
+
+
+model Comment {
+  id        Int              @id @default(autoincrement())
+  createdAt temporal.CreatedAt
+  updatedAt temporal.UpdatedAt
+  content   String(storage: varchar, length: 1024)
+  ticketId  Int
+  ticket    Ticket           @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  parentId  Int?
+  parent    Comment?         @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[]        @relation("CommentReplies")
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@rls
+  @@index([ticketId])
+  @@index([parentId])
+  @@index([userId])
+  @@map("comments")
 }
 
 enum TicketStatus {
@@ -95,13 +116,69 @@ enum TicketStatus {
   DONE        = "DONE"
 }
 
-// --- RLS Policies for Ticket ---
-// Adjust the role (e.g., authenticated vs app_user) and user ID lookup to match your Supabase setup
+enum HistoryAction {
+  UPDATED        = "UPDATED"
+  DELETED        = "DELETED"
+  TICKET_DELETED = "TICKET_DELETED"
+}
 
-policy_select ticket_owner_select {
+model TicketHistory {
+  id         Int           @id @default(autoincrement())
+  ticketId   Int
+  userId     String
+  action     HistoryAction
+  title      String(storage: varchar, length: 100)
+  content    String(storage: varchar, length: 1024)
+  status     TicketStatus
+  deadline   String
+  bounty     Int
+  archivedAt DateTime      @default(now())
+
+  @@rls
+  @@index([ticketId])
+  @@index([userId])
+  @@map("ticket_history")
+}
+
+
+model CommentHistory {
+  id         Int           @id @default(autoincrement())
+  commentId  Int
+  ticketId   Int
+  parentId   Int?
+  userId     String
+  action     HistoryAction
+  content    String(storage: varchar, length: 1024)
+  archivedAt DateTime      @default(now())
+
+  @@rls
+  @@index([commentId])
+  @@index([ticketId])
+  @@index([userId])
+  @@map("comment_history")
+}
+
+model DeletedUserArchive {
+  id                Int      @id @default(autoincrement())
+  originalUserId    String   @unique
+  name              String
+  firstName     String?
+  lastName      String?
+  username          String?
+  email             String
+  deletedTicketIds  Int[]    @default([])
+  deletedCommentIds Int[]    @default([])
+  deletedAt         DateTime @default(now())
+
+  @@rls
+  @@map("deleted_user_archive")
+}
+
+// --- RLS Policies for Ticket ---
+policy_select ticket_public_select {
   target = Ticket
   roles  = [authenticated]
-  using  = sql`"userId" = current_setting('request.jwt.claim.sub', true)`
+  using  = sql`true`
 }
 
 policy_insert ticket_owner_insert {
@@ -119,6 +196,32 @@ policy_update ticket_owner_update {
 
 policy_delete ticket_owner_delete {
   target = Ticket
+  roles  = [authenticated]
+  using  = sql`"userId" = current_setting('request.jwt.claim.sub', true)`
+}
+
+// --- RLS Policies for Comment ---
+policy_select comment_public_select {
+  target = Comment
+  roles  = [authenticated]
+  using  = sql`true`
+}
+
+policy_insert comment_owner_insert {
+  target    = Comment
+  roles     = [authenticated]
+  withCheck = sql`"userId" = current_setting('request.jwt.claim.sub', true)`
+}
+
+policy_update comment_owner_update {
+  target    = Comment
+  roles     = [authenticated]
+  using     = sql`"userId" = current_setting('request.jwt.claim.sub', true)`
+  withCheck = sql`"userId" = current_setting('request.jwt.claim.sub', true)`
+}
+
+policy_delete comment_owner_delete {
+  target = Comment
   roles  = [authenticated]
   using  = sql`"userId" = current_setting('request.jwt.claim.sub', true)`
 }

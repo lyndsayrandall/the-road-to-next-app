@@ -14,10 +14,18 @@ import { db } from "@/prisma/db";
 
 const signUpSchema = z
   .object({
-    name: z
+    firstName: z
       .string()
-      .min(1, { message: "Name is required" })
-      .max(191),
+      .trim()
+      .max(191)
+      .optional()
+      .or(z.literal("")),
+    lastName: z
+      .string()
+      .trim()
+      .max(191)
+      .optional()
+      .or(z.literal("")),
     username: z
       .string()
       .max(191)
@@ -35,7 +43,15 @@ const signUpSchema = z
       .max(191),
     confirmPassword: z.string().min(8).max(191),
   })
-  .superRefine(({ password, confirmPassword }, ctx) => {
+  .superRefine(({ firstName, lastName, password, confirmPassword }, ctx) => {
+    if (!firstName && !lastName) {
+      ctx.addIssue({
+        code: "custom",
+        message: "First name or last name is required",
+        path: ["firstName"],
+      });
+    }
+
     if (password !== confirmPassword) {
       ctx.addIssue({
         code: "custom",
@@ -43,16 +59,27 @@ const signUpSchema = z
         path: ["confirmPassword"],
       });
     }
+  })
+  .transform((data) => {
+    const firstName = data.firstName || null;
+    const lastName = data.lastName || null;
+
+    return {
+      ...data,
+      firstName,
+      lastName,
+      name: [firstName, lastName].filter(Boolean).join(" "),
+    };
   });
+
 
 export const signUp = async (
   _actionState: ActionState,
   formData: FormData
 ) => {
   try {
-    const { name, username, email, password } = signUpSchema.parse(
-      Object.fromEntries(formData)
-    );
+    const { name, firstName, lastName, username, email, password } =
+      signUpSchema.parse(Object.fromEntries(formData));
 
     const normalizedEmail = email.trim().toLowerCase();
     const normalizedUsername = username?.trim().toLowerCase() || undefined;
@@ -84,7 +111,9 @@ export const signUp = async (
     await auth.api.signUpEmail({
       headers: await headers(),
       body: {
-        name : name.trim(),
+        name: name.trim(),
+        firstName: firstName ?? undefined,
+        lastName: lastName ?? undefined,
         email: normalizedEmail,
         password,
         username: normalizedUsername,
@@ -103,4 +132,5 @@ export const signUp = async (
 
   redirect(ticketsPath());
 };
+
 

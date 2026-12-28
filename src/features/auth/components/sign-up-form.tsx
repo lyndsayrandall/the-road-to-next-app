@@ -24,12 +24,19 @@ const SignUpForm = () => {
   return (
     <div onSubmitCapture={markWindowSessionActive}>
       <Form action={action} actionState={actionState}>
-        <Input
-          name="name"
-          placeholder="Name"
-          defaultValue={actionState.payload?.get("name") as string}
-        />
-        <FieldError actionState={actionState} name="name" />
+      <Input
+        name="firstName"
+        placeholder="First Name"
+        defaultValue={actionState.payload?.get("firstName") as string}
+      />
+      <FieldError actionState={actionState} name="firstName" />
+
+      <Input
+        name="lastName"
+        placeholder="Last Name"
+        defaultValue={actionState.payload?.get("lastName") as string}
+      />
+<FieldError actionState={actionState} name="lastName" />
 
         <Input
           name="username"

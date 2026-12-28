@@ -8,8 +8,24 @@
       "model": "Account",
       "namespace": "public"
     },
+    "comment_history": {
+      "model": "CommentHistory",
+      "namespace": "public"
+    },
+    "comments": {
+      "model": "Comment",
+      "namespace": "public"
+    },
+    "deleted_user_archive": {
+      "model": "DeletedUserArchive",
+      "namespace": "public"
+    },
     "session": {
       "model": "Session",
+      "namespace": "public"
+    },
+    "ticket_history": {
+      "model": "TicketHistory",
       "namespace": "public"
     },
     "tickets": {
@@ -29,6 +45,23 @@
     "namespaces": {
       "public": {
         "enum": {
+          "HistoryAction": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "UPDATED",
+                "value": "UPDATED"
+              },
+              {
+                "name": "DELETED",
+                "value": "DELETED"
+              },
+              {
+                "name": "TICKET_DELETED",
+                "value": "TICKET_DELETED"
+              }
+            ]
+          },
           "TicketStatus": {
             "codecId": "pg/text@1",
             "members": [
@@ -216,6 +249,383 @@
               },
               "namespaceId": "public",
               "table": "account"
+            }
+          },
+          "Comment": {
+            "fields": {
+              "content": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 1024
+                  }
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "parentId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "ticketId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "parent": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "parentId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Comment",
+                  "namespace": "public"
+                }
+              },
+              "replies": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "parentId"
+                  ]
+                },
+                "to": {
+                  "model": "Comment",
+                  "namespace": "public"
+                }
+              },
+              "ticket": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "ticketId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Ticket",
+                  "namespace": "public"
+                }
+              },
+              "user": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "content": {
+                  "column": "content"
+                },
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "parentId": {
+                  "column": "parentId"
+                },
+                "ticketId": {
+                  "column": "ticketId"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                },
+                "userId": {
+                  "column": "userId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "comments"
+            }
+          },
+          "CommentHistory": {
+            "fields": {
+              "action": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "HistoryAction",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "archivedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "commentId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "content": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 1024
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "parentId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "ticketId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "action": {
+                  "column": "action"
+                },
+                "archivedAt": {
+                  "column": "archivedAt"
+                },
+                "commentId": {
+                  "column": "commentId"
+                },
+                "content": {
+                  "column": "content"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "parentId": {
+                  "column": "parentId"
+                },
+                "ticketId": {
+                  "column": "ticketId"
+                },
+                "userId": {
+                  "column": "userId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "comment_history"
+            }
+          },
+          "DeletedUserArchive": {
+            "fields": {
+              "deletedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "deletedCommentIds": {
+                "many": {
+                  "elementNullable": false
+                },
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "deletedTicketIds": {
+                "many": {
+                  "elementNullable": false
+                },
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "email": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "firstName": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "lastName": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "originalUserId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "username": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "deletedAt": {
+                  "column": "deletedAt"
+                },
+                "deletedCommentIds": {
+                  "column": "deletedCommentIds"
+                },
+                "deletedTicketIds": {
+                  "column": "deletedTicketIds"
+                },
+                "email": {
+                  "column": "email"
+                },
+                "firstName": {
+                  "column": "firstName"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "lastName": {
+                  "column": "lastName"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "originalUserId": {
+                  "column": "originalUserId"
+                },
+                "username": {
+                  "column": "username"
+                }
+              },
+              "namespaceId": "public",
+              "table": "deleted_user_archive"
             }
           },
           "Session": {
@@ -420,6 +830,21 @@
               }
             },
             "relations": {
+              "comments": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "ticketId"
+                  ]
+                },
+                "to": {
+                  "model": "Comment",
+                  "namespace": "public"
+                }
+              },
               "user": {
                 "cardinality": "N:1",
                 "nullable": false,
@@ -471,6 +896,138 @@
               "table": "tickets"
             }
           },
+          "TicketHistory": {
+            "fields": {
+              "action": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "HistoryAction",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "archivedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "bounty": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "content": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 1024
+                  }
+                }
+              },
+              "deadline": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "status": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "TicketStatus",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "ticketId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "title": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 100
+                  }
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "action": {
+                  "column": "action"
+                },
+                "archivedAt": {
+                  "column": "archivedAt"
+                },
+                "bounty": {
+                  "column": "bounty"
+                },
+                "content": {
+                  "column": "content"
+                },
+                "deadline": {
+                  "column": "deadline"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "status": {
+                  "column": "status"
+                },
+                "ticketId": {
+                  "column": "ticketId"
+                },
+                "title": {
+                  "column": "title"
+                },
+                "userId": {
+                  "column": "userId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "ticket_history"
+            }
+          },
           "User": {
             "fields": {
               "createdAt": {
@@ -497,6 +1054,13 @@
                   "kind": "scalar"
                 }
               },
+              "firstName": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -505,6 +1069,13 @@
                 }
               },
               "image": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "lastName": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
@@ -552,6 +1123,21 @@
                   "namespace": "public"
                 }
               },
+              "comments": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Comment",
+                  "namespace": "public"
+                }
+              },
               "sessions": {
                 "cardinality": "1:N",
                 "on": {
@@ -594,11 +1180,17 @@
                 "emailVerified": {
                   "column": "emailVerified"
                 },
+                "firstName": {
+                  "column": "firstName"
+                },
                 "id": {
                   "column": "id"
                 },
                 "image": {
                   "column": "image"
+                },
+                "lastName": {
+                  "column": "lastName"
                 },
                 "name": {
                   "column": "name"
@@ -703,6 +1295,59 @@
       "public": {
         "entries": {
           "policy": {
+            "comment_owner_delete": {
+              "kind": "policy",
+              "name": "comment_owner_delete_c59a3593",
+              "namespaceId": "public",
+              "operation": "delete",
+              "permissive": true,
+              "prefix": "comment_owner_delete",
+              "roles": [
+                "authenticated"
+              ],
+              "tableName": "comments",
+              "using": "\"userId\" = current_setting('request.jwt.claim.sub', true)"
+            },
+            "comment_owner_insert": {
+              "kind": "policy",
+              "name": "comment_owner_insert_f7860694",
+              "namespaceId": "public",
+              "operation": "insert",
+              "permissive": true,
+              "prefix": "comment_owner_insert",
+              "roles": [
+                "authenticated"
+              ],
+              "tableName": "comments",
+              "withCheck": "\"userId\" = current_setting('request.jwt.claim.sub', true)"
+            },
+            "comment_owner_update": {
+              "kind": "policy",
+              "name": "comment_owner_update_1d056eca",
+              "namespaceId": "public",
+              "operation": "update",
+              "permissive": true,
+              "prefix": "comment_owner_update",
+              "roles": [
+                "authenticated"
+              ],
+              "tableName": "comments",
+              "using": "\"userId\" = current_setting('request.jwt.claim.sub', true)",
+              "withCheck": "\"userId\" = current_setting('request.jwt.claim.sub', true)"
+            },
+            "comment_public_select": {
+              "kind": "policy",
+              "name": "comment_public_select_aede9d92",
+              "namespaceId": "public",
+              "operation": "select",
+              "permissive": true,
+              "prefix": "comment_public_select",
+              "roles": [
+                "authenticated"
+              ],
+              "tableName": "comments",
+              "using": "true"
+            },
             "ticket_owner_delete": {
               "kind": "policy",
               "name": "ticket_owner_delete_c59a3593",
@@ -729,19 +1374,6 @@
               "tableName": "tickets",
               "withCheck": "\"userId\" = current_setting('request.jwt.claim.sub', true)"
             },
-            "ticket_owner_select": {
-              "kind": "policy",
-              "name": "ticket_owner_select_883b5900",
-              "namespaceId": "public",
-              "operation": "select",
-              "permissive": true,
-              "prefix": "ticket_owner_select",
-              "roles": [
-                "authenticated"
-              ],
-              "tableName": "tickets",
-              "using": "\"userId\" = current_setting('request.jwt.claim.sub', true)"
-            },
             "ticket_owner_update": {
               "kind": "policy",
               "name": "ticket_owner_update_1d056eca",
@@ -755,6 +1387,19 @@
               "tableName": "tickets",
               "using": "\"userId\" = current_setting('request.jwt.claim.sub', true)",
               "withCheck": "\"userId\" = current_setting('request.jwt.claim.sub', true)"
+            },
+            "ticket_public_select": {
+              "kind": "policy",
+              "name": "ticket_public_select_aede9d92",
+              "namespaceId": "public",
+              "operation": "select",
+              "permissive": true,
+              "prefix": "ticket_public_select",
+              "roles": [
+                "authenticated"
+              ],
+              "tableName": "tickets",
+              "using": "true"
             }
           },
           "rls": {
@@ -763,10 +1408,30 @@
               "namespaceId": "public",
               "tableName": "account"
             },
+            "comment_history": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "comment_history"
+            },
+            "comments": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "comments"
+            },
+            "deleted_user_archive": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "deleted_user_archive"
+            },
             "session": {
               "kind": "rls",
               "namespaceId": "public",
               "tableName": "session"
+            },
+            "ticket_history": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "ticket_history"
             },
             "tickets": {
               "kind": "rls",
@@ -904,6 +1569,361 @@
               },
               "uniques": []
             },
+            "comment_history": {
+              "checks": [
+                {
+                  "expression": "\"action\" IN ('UPDATED', 'DELETED', 'TICKET_DELETED')",
+                  "name": "comment_history_action_check_7705be8a",
+                  "prefix": "comment_history_action_check"
+                }
+              ],
+              "columns": {
+                "action": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "HistoryAction",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "archivedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "commentId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "content": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 1024
+                  }
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "parentId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "ticketId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "userId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "commentId"
+                  ],
+                  "name": "comment_history_commentId_idx_b5a4f615",
+                  "prefix": "comment_history_commentId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "ticketId"
+                  ],
+                  "name": "comment_history_ticketId_idx_2fe526c3",
+                  "prefix": "comment_history_ticketId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "userId"
+                  ],
+                  "name": "comment_history_userId_idx_a489d58a",
+                  "prefix": "comment_history_userId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
+            "comments": {
+              "columns": {
+                "content": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 1024
+                  }
+                },
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "parentId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "ticketId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "updatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "userId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "comments_parentId_idx_6a68f597"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "parentId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "comments"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "comments"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "comments_ticketId_idx_2fe526c3"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "ticketId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "comments"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "tickets"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "comments_userId_idx_a489d58a"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "comments"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "user"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "parentId"
+                  ],
+                  "name": "comments_parentId_idx_6a68f597",
+                  "prefix": "comments_parentId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "ticketId"
+                  ],
+                  "name": "comments_ticketId_idx_2fe526c3",
+                  "prefix": "comments_ticketId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "userId"
+                  ],
+                  "name": "comments_userId_idx_a489d58a",
+                  "prefix": "comments_userId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
+            "deleted_user_archive": {
+              "checks": [
+                {
+                  "expression": "array_position(\"deletedCommentIds\", NULL) IS NULL",
+                  "name": "deleted_user_archive_deletedCommentIds_elem_not_null_9cb955c7",
+                  "prefix": "deleted_user_archive_deletedCommentIds_elem_not_null"
+                },
+                {
+                  "expression": "array_position(\"deletedTicketIds\", NULL) IS NULL",
+                  "name": "deleted_user_archive_deletedTicketIds_elem_not_null_f7eb8a54",
+                  "prefix": "deleted_user_archive_deletedTicketIds_elem_not_null"
+                }
+              ],
+              "columns": {
+                "deletedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "deletedCommentIds": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": []
+                  },
+                  "many": {
+                    "elementNullable": false
+                  },
+                  "nullable": false
+                },
+                "deletedTicketIds": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": []
+                  },
+                  "many": {
+                    "elementNullable": false
+                  },
+                  "nullable": false
+                },
+                "email": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "firstName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "lastName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "originalUserId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "username": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "originalUserId"
+                  ]
+                }
+              ]
+            },
             "session": {
               "columns": {
                 "createdAt": {
@@ -1005,6 +2025,126 @@
                 }
               ]
             },
+            "ticket_history": {
+              "checks": [
+                {
+                  "expression": "\"action\" IN ('UPDATED', 'DELETED', 'TICKET_DELETED')",
+                  "name": "ticket_history_action_check_7705be8a",
+                  "prefix": "ticket_history_action_check"
+                },
+                {
+                  "expression": "\"status\" IN ('OPEN', 'IN_PROGRESS', 'DONE')",
+                  "name": "ticket_history_status_check_21bcd8dd",
+                  "prefix": "ticket_history_status_check"
+                }
+              ],
+              "columns": {
+                "action": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "HistoryAction",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "archivedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "bounty": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "content": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 1024
+                  }
+                },
+                "deadline": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "status": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "TicketStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "ticketId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "title": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 100
+                  }
+                },
+                "userId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "ticketId"
+                  ],
+                  "name": "ticket_history_ticketId_idx_2fe526c3",
+                  "prefix": "ticket_history_ticketId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "userId"
+                  ],
+                  "name": "ticket_history_userId_idx_a489d58a",
+                  "prefix": "ticket_history_userId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
             "tickets": {
               "checks": [
                 {
@@ -1091,7 +2231,7 @@
                   "index": {
                     "name": "tickets_userId_idx_a489d58a"
                   },
-                  "onDelete": "cascade",
+                  "onDelete": "restrict",
                   "source": {
                     "columns": [
                       "userId"
@@ -1153,12 +2293,22 @@
                   },
                   "nullable": false
                 },
+                "firstName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "id": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
                 },
                 "image": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "lastName": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
@@ -1264,6 +2414,14 @@
             }
           },
           "valueSet": {
+            "HistoryAction": {
+              "kind": "valueSet",
+              "values": [
+                "UPDATED",
+                "DELETED",
+                "TICKET_DELETED"
+              ]
+            },
             "TicketStatus": {
               "kind": "valueSet",
               "values": [
@@ -1278,12 +2436,47 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "7c4c0bd5d0b94dfb16bb4a8d34543ee0f7368cc09edb3bd38e8be31939dc17ba"
+    "storageHash": "59d6e5c8b6b37a292f0851c8544438843e295a2386edf3ca3e4a133c4a683f36"
   },
   "execution": {
-    "executionHash": "c9f875681557700d3bc4f65fc390eb0b593f2c7353ab5eb2b4dd95eadf5d3896",
+    "executionHash": "7ab12fe54c86d93fd4956fa1cf1580d58f346cf50085449dc192f9e8bbae85e0",
     "mutations": {
       "defaults": [
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "comments",
+            "field": "createdAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "comments",
+            "field": "updatedAt",
+            "namespace": "public"
+          }
+        },
         {
           "onCreate": {
             "id": "timestampNow",
