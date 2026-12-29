@@ -600,16 +600,10 @@
                 }
               },
               "role": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
-                },
-                "valueSet": {
-                  "entityKind": "enum",
-                  "entityName": "UserRole",
-                  "namespaceId": "public",
-                  "plane": "domain"
                 }
               },
               "username": {
@@ -1123,7 +1117,7 @@
                 }
               },
               "role": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
@@ -1879,11 +1873,6 @@
                   "expression": "array_position(\"deletedTicketIds\", NULL) IS NULL",
                   "name": "deleted_user_archive_deletedTicketIds_elem_not_null_f7eb8a54",
                   "prefix": "deleted_user_archive_deletedTicketIds_elem_not_null"
-                },
-                {
-                  "expression": "\"role\" IN ('USER', 'ADMIN', 'SUPER_ADMIN')",
-                  "name": "deleted_user_archive_role_check_a8bee70d",
-                  "prefix": "deleted_user_archive_role_check"
                 }
               ],
               "columns": {
@@ -1960,17 +1949,7 @@
                 "role": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "default": {
-                    "kind": "literal",
-                    "value": "USER"
-                  },
-                  "nullable": false,
-                  "valueSet": {
-                    "entityKind": "valueSet",
-                    "entityName": "UserRole",
-                    "namespaceId": "public",
-                    "plane": "storage"
-                  }
+                  "nullable": true
                 },
                 "username": {
                   "codecId": "pg/text@1",
@@ -2401,7 +2380,7 @@
                     "kind": "literal",
                     "value": "USER"
                   },
-                  "nullable": false,
+                  "nullable": true,
                   "valueSet": {
                     "entityKind": "valueSet",
                     "entityName": "UserRole",
@@ -2535,7 +2514,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "3b8e6ddecebcaea38398fbae5109d53c1ef5d789095ff0354b78a6dae9c0809b"
+    "storageHash": "f5cb4d1fec9e493753a6f1acf9c06c0e29fbb94319890f8ac338ddcb47e4ae2f"
   },
   "execution": {
     "executionHash": "7ab12fe54c86d93fd4956fa1cf1580d58f346cf50085449dc192f9e8bbae85e0",

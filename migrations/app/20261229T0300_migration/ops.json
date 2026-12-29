@@ -1,0 +1,192 @@
+[
+  {
+    "id": "dropCheckConstraint.deleted_user_archive.deleted_user_archive_role_check_a8bee70d",
+    "label": "Drop check constraint \"deleted_user_archive_role_check_a8bee70d\" on \"deleted_user_archive\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "deleted_user_archive_role_check_a8bee70d",
+        "table": "deleted_user_archive"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"deleted_user_archive_role_check_a8bee70d\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "deleted_user_archive_role_check_a8bee70d",
+          "public",
+          "\"public\".\"deleted_user_archive\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"deleted_user_archive_role_check_a8bee70d\" on \"deleted_user_archive\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop check constraint \"deleted_user_archive_role_check_a8bee70d\"",
+        "sql": "ALTER TABLE \"public\".\"deleted_user_archive\" DROP CONSTRAINT \"deleted_user_archive_role_check_a8bee70d\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"deleted_user_archive_role_check_a8bee70d\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "deleted_user_archive_role_check_a8bee70d",
+          "public",
+          "\"public\".\"deleted_user_archive\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"deleted_user_archive_role_check_a8bee70d\" on \"deleted_user_archive\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropDefault.deleted_user_archive.role",
+    "label": "Drop default on \"deleted_user_archive\".\"role\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "role",
+        "table": "deleted_user_archive"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"role\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "deleted_user_archive",
+          "role"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"role\" on \"deleted_user_archive\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop default on \"role\"",
+        "sql": "ALTER TABLE \"public\".\"deleted_user_archive\" ALTER COLUMN \"role\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"role\" has no default",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "deleted_user_archive",
+          "role"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.dropNotNull.deleted_user_archive.role",
+    "label": "Drop NOT NULL on \"deleted_user_archive\".\"role\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "role",
+        "table": "deleted_user_archive"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"role\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "deleted_user_archive",
+          "role"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"role\" on \"deleted_user_archive\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"role\"",
+        "sql": "ALTER TABLE \"public\".\"deleted_user_archive\" ALTER COLUMN \"role\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"role\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "deleted_user_archive",
+          "role",
+          "YES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.dropNotNull.user.role",
+    "label": "Drop NOT NULL on \"user\".\"role\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "role",
+        "table": "user"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"role\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "user",
+          "role"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"role\" on \"user\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"role\"",
+        "sql": "ALTER TABLE \"public\".\"user\" ALTER COLUMN \"role\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"role\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "user",
+          "role",
+          "YES"
+        ]
+      }
+    ]
+  }
+]

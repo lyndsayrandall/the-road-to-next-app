@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'3b8e6ddecebcaea38398fbae5109d53c1ef5d789095ff0354b78a6dae9c0809b'>;
+  StorageHashBase<'f5cb4d1fec9e493753a6f1acf9c06c0e29fbb94319890f8ac338ddcb47e4ae2f'>;
 export type ExecutionHash =
   ExecutionHashBase<'7ab12fe54c86d93fd4956fa1cf1580d58f346cf50085449dc192f9e8bbae85e0'>;
 export type ProfileHash =
@@ -299,12 +299,6 @@ type FieldTypeOverrides = {
           readonly input: 'UPDATED' | 'DELETED' | 'TICKET_DELETED';
         };
       };
-      readonly DeletedUserArchive: {
-        readonly role: {
-          readonly output: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
-          readonly input: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
-        };
-      };
       readonly Ticket: {
         readonly status: {
           readonly output: 'OPEN' | 'IN_PROGRESS' | 'DONE';
@@ -352,12 +346,6 @@ type ColumnTypeOverrides = {
       readonly action: {
         readonly output: 'UPDATED' | 'DELETED' | 'TICKET_DELETED';
         readonly input: 'UPDATED' | 'DELETED' | 'TICKET_DELETED';
-      };
-    };
-    readonly deleted_user_archive: {
-      readonly role: {
-        readonly output: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
-        readonly input: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
       };
     };
     readonly ticket_history: {
@@ -934,11 +922,7 @@ type ContractBase = Omit<
                 readonly role: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/text@1', 'USER'>;
-                  };
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly username: {
@@ -1275,7 +1259,7 @@ type ContractBase = Omit<
                 readonly role: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly default: {
                     readonly kind: 'literal';
                     readonly value: DefaultLiteralValue<'pg/text@1', 'USER'>;
@@ -1718,7 +1702,7 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly role: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly username: {
@@ -2023,7 +2007,7 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly role: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly updatedAt: {
