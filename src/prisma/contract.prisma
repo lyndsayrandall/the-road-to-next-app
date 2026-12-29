@@ -1,6 +1,12 @@
 // use prisma-8 
 capabilities { +postgres17 +postgresDriver }
 
+enum UserRole {
+  USER
+  ADMIN
+  SUPER_ADMIN
+}
+
 model User {
   id            String           @id
   name          String
@@ -10,6 +16,7 @@ model User {
   email         String           @unique
   emailVerified Boolean          @default(false)
   image         String?
+  role          UserRole         @default(USER)
   createdAt     DateTime         @default(now())
   updatedAt     temporal.UpdatedAt
   sessions      Session[]
@@ -162,10 +169,11 @@ model DeletedUserArchive {
   id                Int      @id @default(autoincrement())
   originalUserId    String   @unique
   name              String
-  firstName     String?
-  lastName      String?
+  firstName         String?
+  lastName          String?
   username          String?
   email             String
+  role              UserRole @default(USER)
   deletedTicketIds  Int[]    @default([])
   deletedCommentIds Int[]    @default([])
   deletedAt         DateTime @default(now())

@@ -1,17 +1,22 @@
 {
   "$schema": "./node_modules/typedoc/typedoc-config.schema.json",
-  "entryPoints": ["src"],
+  "entryPoints": ["src", "scripts", "next.config.ts", "prisma.config.ts"],
   "entryPointStrategy": "expand",
-  "out": "public/docs",
+  "out": "content/docs",
   "plugin": ["typedoc-plugin-missing-exports"],
   "exclude": [
     "**/*.test.ts",
     "**/*.test.tsx",
     "**/node_modules/**",
+    "**/.next/**",
+    "**/migrations/**",
+    "public/**",
+    "content/**",
     "src/components/ui/**",
-    "src/generated/**"
+    "src/generated/**",
+    "src/prisma/contract.d.ts"
   ],
-  "sourceLinkTemplate": "https://github.com/lyndsayrandall/the-road-to-next-app/blob/main/{path}#L{line}",
+  "sourceLinkTemplate": "https://github.com{path}#L{line}",
   "highlightLanguages": ["ts", "tsx", "js", "jsx", "json", "bash"],
   "validation": {
     "notExported": false,
@@ -19,3 +24,4 @@
   },
   "readme": "none"
 }
+

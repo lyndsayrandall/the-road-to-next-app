@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'59d6e5c8b6b37a292f0851c8544438843e295a2386edf3ca3e4a133c4a683f36'>;
+  StorageHashBase<'3b8e6ddecebcaea38398fbae5109d53c1ef5d789095ff0354b78a6dae9c0809b'>;
 export type ExecutionHash =
   ExecutionHashBase<'7ab12fe54c86d93fd4956fa1cf1580d58f346cf50085449dc192f9e8bbae85e0'>;
 export type ProfileHash =
@@ -299,6 +299,12 @@ type FieldTypeOverrides = {
           readonly input: 'UPDATED' | 'DELETED' | 'TICKET_DELETED';
         };
       };
+      readonly DeletedUserArchive: {
+        readonly role: {
+          readonly output: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
+          readonly input: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
+        };
+      };
       readonly Ticket: {
         readonly status: {
           readonly output: 'OPEN' | 'IN_PROGRESS' | 'DONE';
@@ -313,6 +319,12 @@ type FieldTypeOverrides = {
         readonly status: {
           readonly output: 'OPEN' | 'IN_PROGRESS' | 'DONE';
           readonly input: 'OPEN' | 'IN_PROGRESS' | 'DONE';
+        };
+      };
+      readonly User: {
+        readonly role: {
+          readonly output: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
+          readonly input: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
         };
       };
     };
@@ -342,6 +354,12 @@ type ColumnTypeOverrides = {
         readonly input: 'UPDATED' | 'DELETED' | 'TICKET_DELETED';
       };
     };
+    readonly deleted_user_archive: {
+      readonly role: {
+        readonly output: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
+        readonly input: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
+      };
+    };
     readonly ticket_history: {
       readonly action: {
         readonly output: 'UPDATED' | 'DELETED' | 'TICKET_DELETED';
@@ -356,6 +374,12 @@ type ColumnTypeOverrides = {
       readonly status: {
         readonly output: 'OPEN' | 'IN_PROGRESS' | 'DONE';
         readonly input: 'OPEN' | 'IN_PROGRESS' | 'DONE';
+      };
+    };
+    readonly user: {
+      readonly role: {
+        readonly output: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
+        readonly input: 'USER' | 'ADMIN' | 'SUPER_ADMIN';
       };
     };
   };
@@ -428,6 +452,7 @@ export namespace Models {
     lastName: FieldOutputTypes['public']['DeletedUserArchive']['lastName'];
     name: FieldOutputTypes['public']['DeletedUserArchive']['name'];
     originalUserId: FieldOutputTypes['public']['DeletedUserArchive']['originalUserId'];
+    role: FieldOutputTypes['public']['DeletedUserArchive']['role'];
     username: FieldOutputTypes['public']['DeletedUserArchive']['username'];
     readonly [RelationKeys]?: never;
   };
@@ -479,6 +504,7 @@ export namespace Models {
     image: FieldOutputTypes['public']['User']['image'];
     lastName: FieldOutputTypes['public']['User']['lastName'];
     name: FieldOutputTypes['public']['User']['name'];
+    role: FieldOutputTypes['public']['User']['role'];
     updatedAt: FieldOutputTypes['public']['User']['updatedAt'];
     username: FieldOutputTypes['public']['User']['username'];
     accounts: public_Account[];
@@ -905,6 +931,16 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly role: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'USER'>;
+                  };
+                  readonly many: false;
+                };
                 readonly username: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -1236,6 +1272,16 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly role: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'USER'>;
+                  };
+                  readonly many: false;
+                };
                 readonly updatedAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
@@ -1321,6 +1367,10 @@ type ContractBase = Omit<
             readonly TicketStatus: {
               readonly kind: 'valueSet';
               readonly values: readonly ['OPEN', 'IN_PROGRESS', 'DONE'];
+            };
+            readonly UserRole: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['USER', 'ADMIN', 'SUPER_ADMIN'];
             };
           };
         };
@@ -1667,6 +1717,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly role: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly username: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -1686,6 +1740,7 @@ type ContractBase = Omit<
                 readonly lastName: { readonly column: 'lastName' };
                 readonly name: { readonly column: 'name' };
                 readonly originalUserId: { readonly column: 'originalUserId' };
+                readonly role: { readonly column: 'role' };
                 readonly username: { readonly column: 'username' };
               };
             };
@@ -1967,6 +2022,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly role: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly updatedAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -2038,6 +2097,7 @@ type ContractBase = Omit<
                 readonly image: { readonly column: 'image' };
                 readonly lastName: { readonly column: 'lastName' };
                 readonly name: { readonly column: 'name' };
+                readonly role: { readonly column: 'role' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
                 readonly username: { readonly column: 'username' };
               };
@@ -2114,6 +2174,14 @@ type ContractBase = Omit<
               { readonly name: 'DONE'; readonly value: 'DONE' },
             ];
           };
+          readonly UserRole: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'USER'; readonly value: 'USER' },
+              { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
+              { readonly name: 'SUPER_ADMIN'; readonly value: 'SUPER_ADMIN' },
+            ];
+          };
         };
         readonly enumMemberTypes?: {
           readonly HistoryAction: readonly [
@@ -2125,6 +2193,11 @@ type ContractBase = Omit<
             { readonly name: 'OPEN'; readonly value: 'OPEN' },
             { readonly name: 'IN_PROGRESS'; readonly value: 'IN_PROGRESS' },
             { readonly name: 'DONE'; readonly value: 'DONE' },
+          ];
+          readonly UserRole: readonly [
+            { readonly name: 'USER'; readonly value: 'USER' },
+            { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
+            { readonly name: 'SUPER_ADMIN'; readonly value: 'SUPER_ADMIN' },
           ];
         };
       };

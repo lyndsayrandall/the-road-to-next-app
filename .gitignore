@@ -55,7 +55,5 @@ info.txt
 
 
 # TypeDoc generated documentation
-/public/docs
-/public/docs-ui
 /docs
 /docs/ui

@@ -13,9 +13,11 @@
     "type": "tsc --noEmit",
     "contract:emit": "prisma contract emit",
     "db:seed": "tsx src/prisma/seed.ts",
+    "db:erd": "tsx scripts/pull-schema.ts",
     "docs": "typedoc",
-    "docs:ui": "typedoc --entryPoints src/components/ui --exclude \"\" --out public/docs-ui",
-    "docs:all": "npm run docs && npm run docs:ui"
+    "docs:ui": "typedoc --entryPoints src/components/ui --exclude \"\" --out content/docs-ui",
+    "docs:all": "npm run db:erd && npm run docs && npm run docs:ui"
+
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

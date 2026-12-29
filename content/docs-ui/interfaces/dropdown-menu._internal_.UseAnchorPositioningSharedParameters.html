@@ -1,0 +1,278 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>UseAnchorPositioningSharedParameters | the-road-to-next-app</title><meta name="description" content="Documentation for the-road-to-next-app"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">the-road-to-next-app</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="../modules/dropdown-menu.html">dropdown-menu</a></li>
+<li><a href="../modules/dropdown-menu._internal_.html">&lt;internal&gt;</a></li>
+<li><a href="" aria-current="page">UseAnchorPositioningSharedParameters</a></li></ul>
+<h1>Interface UseAnchorPositioningSharedParameters</h1></div>
+<div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">UseAnchorPositioningSharedParameters</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#align">align</a><span class="tsd-signature-symbol">?:</span> <a href="../types/dropdown-menu._internal_.Align.html" class="tsd-signature-type tsd-kind-type-alias">Align</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#alignoffset">alignOffset</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <a href="../types/dropdown-menu._internal_.OffsetFunction.html" class="tsd-signature-type tsd-kind-type-alias">OffsetFunction</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#anchor">anchor</a><span class="tsd-signature-symbol">?:</span><br/>        <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Element</span><br/>        <span class="tsd-signature-symbol">|</span> <a href="alert-dialog._internal_.VirtualElement.html" class="tsd-signature-type tsd-kind-interface">VirtualElement</a><br/>        <span class="tsd-signature-symbol">|</span> <a href="alert-dialog._internal_.RefObject.html" class="tsd-signature-type tsd-kind-interface">RefObject</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">&gt;</span><br/>        <span class="tsd-signature-symbol">|</span> (<span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">|</span> <a href="alert-dialog._internal_.VirtualElement.html" class="tsd-signature-type tsd-kind-interface">VirtualElement</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span>)<br/>        <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#arrowpadding">arrowPadding</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#collisionavoidance">collisionAvoidance</a><span class="tsd-signature-symbol">?:</span> <a href="../types/dropdown-menu._internal_.CollisionAvoidance.html" class="tsd-signature-type tsd-kind-type-alias">CollisionAvoidance</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#collisionboundary">collisionBoundary</a><span class="tsd-signature-symbol">?:</span> <a href="../types/dropdown-menu._internal_.Boundary.html" class="tsd-signature-type tsd-kind-type-alias">Boundary</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#collisionpadding">collisionPadding</a><span class="tsd-signature-symbol">?:</span> <a href="../types/dropdown-menu._internal_.Padding.html" class="tsd-signature-type tsd-kind-type-alias">Padding</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#disableanchortracking">disableAnchorTracking</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#positionmethod">positionMethod</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">&quot;fixed&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;absolute&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#side">side</a><span class="tsd-signature-symbol">?:</span> <a href="../types/dropdown-menu._internal_.Side.html" class="tsd-signature-type tsd-kind-type-alias">Side</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#sideoffset">sideOffset</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <a href="../types/dropdown-menu._internal_.OffsetFunction.html" class="tsd-signature-type tsd-kind-type-alias">OffsetFunction</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#sticky">sticky</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
+<section class="tsd-panel tsd-hierarchy" data-refl="71591">
+<h4>Hierarchy (<a href="../hierarchy.html#dropdown-menu.<internal>.UseAnchorPositioningSharedParameters">View Summary</a>)</h4>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">UseAnchorPositioningSharedParameters</span>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="popover._internal_.PopoverPositionerProps.html" class="tsd-signature-type tsd-kind-interface">PopoverPositionerProps</a></li>
+<li class="tsd-hierarchy-item"><a href="select._internal_.SelectPositionerProps.html" class="tsd-signature-type tsd-kind-interface">SelectPositionerProps</a></li></ul></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:75</li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">Index</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#align" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>align?</span></a>
+<a href="#alignoffset" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>align<wbr/>Offset?</span></a>
+<a href="#anchor" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>anchor?</span></a>
+<a href="#arrowpadding" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>arrow<wbr/>Padding?</span></a>
+<a href="#collisionavoidance" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>collision<wbr/>Avoidance?</span></a>
+<a href="#collisionboundary" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>collision<wbr/>Boundary?</span></a>
+<a href="#collisionpadding" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>collision<wbr/>Padding?</span></a>
+<a href="#disableanchortracking" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>disable<wbr/>Anchor<wbr/>Tracking?</span></a>
+<a href="#positionmethod" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>position<wbr/>Method?</span></a>
+<a href="#side" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>side?</span></a>
+<a href="#sideoffset" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>side<wbr/>Offset?</span></a>
+<a href="#sticky" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>sticky?</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="align"><code class="tsd-tag">Optional</code><span>align</span><a href="#align" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">align</span><span class="tsd-signature-symbol">?:</span> <a href="../types/dropdown-menu._internal_.Align.html" class="tsd-signature-type tsd-kind-type-alias">Align</a></div>
+<div class="tsd-comment tsd-typography"><p>How to align the popup relative to the specified side.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default">Default<a href="#default" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-10">&#39;center&#39;</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:121</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="alignoffset"><code class="tsd-tag">Optional</code><span>align<wbr/>Offset</span><a href="#alignoffset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">alignOffset</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <a href="../types/dropdown-menu._internal_.OffsetFunction.html" class="tsd-signature-type tsd-kind-type-alias">OffsetFunction</a></div>
+<div class="tsd-comment tsd-typography"><p>Additional offset along the alignment axis in pixels.
+Also accepts a function that returns the offset to read the dimensions of the anchor
+and positioner elements, along with its side and alignment.</p>
+<p>The function takes a <code>data</code> object parameter with the following properties:</p>
+<ul>
+<li><code>data.anchor</code>: the dimensions of the anchor element with properties <code>width</code> and <code>height</code>.</li>
+<li><code>data.positioner</code>: the dimensions of the positioner element with properties <code>width</code> and <code>height</code>.</li>
+<li><code>data.side</code>: which side of the anchor element the positioner is aligned against.</li>
+<li><code>data.align</code>: how the positioner is aligned relative to the specified side.</li>
+</ul>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example">Example<a href="#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="jsx"><span class="hl-12">&lt;</span><span class="hl-5">Positioner</span><br/><span class="hl-1">  </span><span class="hl-14">alignOffset</span><span class="hl-1">=</span><span class="hl-3">{</span><span class="hl-15">({ </span><span class="hl-0">side</span><span class="hl-15">, </span><span class="hl-0">align</span><span class="hl-15">, </span><span class="hl-0">anchor</span><span class="hl-15">, </span><span class="hl-0">positioner</span><span class="hl-15"> }) </span><span class="hl-3">=&gt;</span><span class="hl-15"> {</span><br/><span class="hl-15">    </span><span class="hl-9">return</span><span class="hl-15"> </span><span class="hl-0">side</span><span class="hl-15"> </span><span class="hl-1">===</span><span class="hl-15"> </span><span class="hl-10">&#39;top&#39;</span><span class="hl-15"> </span><span class="hl-1">||</span><span class="hl-15"> </span><span class="hl-0">side</span><span class="hl-15"> </span><span class="hl-1">===</span><span class="hl-15"> </span><span class="hl-10">&#39;bottom&#39;</span><br/><span class="hl-15">      </span><span class="hl-1">?</span><span class="hl-15"> </span><span class="hl-0">anchor</span><span class="hl-15">.</span><span class="hl-0">width</span><br/><span class="hl-15">      </span><span class="hl-1">:</span><span class="hl-15"> </span><span class="hl-0">anchor</span><span class="hl-15">.</span><span class="hl-0">height</span><span class="hl-15">;</span><br/><span class="hl-15">  }</span><span class="hl-3">}</span><br/><span class="hl-12">/&gt;</span>
+</code><button type="button">Copy</button></pre>
+
+</div>
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default-1">Default<a href="#default-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-8">0</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:146</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="anchor"><code class="tsd-tag">Optional</code><span>anchor</span><a href="#anchor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">anchor</span><span class="tsd-signature-symbol">?:</span><br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Element</span><br/>    <span class="tsd-signature-symbol">|</span> <a href="alert-dialog._internal_.VirtualElement.html" class="tsd-signature-type tsd-kind-interface">VirtualElement</a><br/>    <span class="tsd-signature-symbol">|</span> <a href="alert-dialog._internal_.RefObject.html" class="tsd-signature-type tsd-kind-interface">RefObject</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">&gt;</span><br/>    <span class="tsd-signature-symbol">|</span> (<span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">|</span> <a href="alert-dialog._internal_.VirtualElement.html" class="tsd-signature-type tsd-kind-interface">VirtualElement</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span>)<br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-comment tsd-typography"><p>An element to position the popup against.
+By default, the popup will be positioned against the trigger.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:80</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="arrowpadding"><code class="tsd-tag">Optional</code><span>arrow<wbr/>Padding</span><a href="#arrowpadding" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">arrowPadding</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-comment tsd-typography"><p>Minimum distance to maintain between the arrow and the edges of the popup.</p>
+<p>Use it to prevent the arrow element from hanging out of the rounded corners of a popup.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default-2">Default<a href="#default-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-8">5</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:169</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="collisionavoidance"><code class="tsd-tag">Optional</code><span>collision<wbr/>Avoidance</span><a href="#collisionavoidance" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">collisionAvoidance</span><span class="tsd-signature-symbol">?:</span> <a href="../types/dropdown-menu._internal_.CollisionAvoidance.html" class="tsd-signature-type tsd-kind-type-alias">CollisionAvoidance</a></div>
+<div class="tsd-comment tsd-typography"><p>Determines how to handle collisions when positioning the popup.</p>
+<p><code>side</code> controls overflow on the preferred placement axis (<code>top</code>/<code>bottom</code> or <code>left</code>/<code>right</code>):</p>
+<ul>
+<li><code>'flip'</code>: keep the requested side when it fits; otherwise try the opposite side
+(<code>top</code> and <code>bottom</code>, or <code>left</code> and <code>right</code>).</li>
+<li><code>'shift'</code>: never change side; keep the requested side and move the popup within
+the clipping boundary so it stays visible.</li>
+<li><code>'none'</code>: do not correct side-axis overflow.</li>
+</ul>
+<p><code>align</code> controls overflow on the alignment axis (<code>start</code>/<code>center</code>/<code>end</code>):</p>
+<ul>
+<li><code>'flip'</code>: keep side, but swap <code>start</code> and <code>end</code> when the requested alignment overflows.</li>
+<li><code>'shift'</code>: keep side and requested alignment, then nudge the popup along the
+alignment axis to fit.</li>
+<li><code>'none'</code>: do not correct alignment-axis overflow.</li>
+</ul>
+<p><code>fallbackAxisSide</code> controls fallback behavior on the perpendicular axis when the
+preferred axis cannot fit:</p>
+<ul>
+<li><code>'start'</code>: allow perpendicular fallback and try the logical start side first
+(<code>top</code> before <code>bottom</code>, or <code>left</code> before <code>right</code> in LTR).</li>
+<li><code>'end'</code>: allow perpendicular fallback and try the logical end side first
+(<code>bottom</code> before <code>top</code>, or <code>right</code> before <code>left</code> in LTR).</li>
+<li><code>'none'</code>: do not fallback to the perpendicular axis.</li>
+</ul>
+<p>When <code>side</code> is <code>'shift'</code>, explicitly setting <code>align</code> only supports <code>'shift'</code> or <code>'none'</code>.
+If <code>align</code> is omitted, it defaults to <code>'flip'</code>.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-1">Example<a href="#example-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="jsx"><span class="hl-12">&lt;</span><span class="hl-5">Positioner</span><br/><span class="hl-1">  </span><span class="hl-14">collisionAvoidance</span><span class="hl-1">=</span><span class="hl-3">{</span><span class="hl-15">{</span><br/><span class="hl-15">    </span><span class="hl-0">side:</span><span class="hl-15"> </span><span class="hl-10">&#39;shift&#39;</span><span class="hl-15">,</span><br/><span class="hl-15">    </span><span class="hl-0">align:</span><span class="hl-15"> </span><span class="hl-10">&#39;shift&#39;</span><span class="hl-15">,</span><br/><span class="hl-15">    </span><span class="hl-0">fallbackAxisSide:</span><span class="hl-15"> </span><span class="hl-10">&#39;none&#39;</span><span class="hl-15">,</span><br/><span class="hl-15">  }</span><span class="hl-3">}</span><br/><span class="hl-12">/&gt;</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:214</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="collisionboundary"><code class="tsd-tag">Optional</code><span>collision<wbr/>Boundary</span><a href="#collisionboundary" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">collisionBoundary</span><span class="tsd-signature-symbol">?:</span> <a href="../types/dropdown-menu._internal_.Boundary.html" class="tsd-signature-type tsd-kind-type-alias">Boundary</a></div>
+<div class="tsd-comment tsd-typography"><p>An element or a rectangle that delimits the area that the popup is confined to.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default-3">Default<a href="#default-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-10">&#39;clipping-ancestors&#39;</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:151</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="collisionpadding"><code class="tsd-tag">Optional</code><span>collision<wbr/>Padding</span><a href="#collisionpadding" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">collisionPadding</span><span class="tsd-signature-symbol">?:</span> <a href="../types/dropdown-menu._internal_.Padding.html" class="tsd-signature-type tsd-kind-type-alias">Padding</a></div>
+<div class="tsd-comment tsd-typography"><p>Additional space to maintain from the edge of the collision boundary.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default-4">Default<a href="#default-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-8">5</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:156</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="disableanchortracking"><code class="tsd-tag">Optional</code><span>disable<wbr/>Anchor<wbr/>Tracking</span><a href="#disableanchortracking" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">disableAnchorTracking</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-comment tsd-typography"><p>Whether to disable the popup from tracking any layout shift of its positioning anchor.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default-5">Default<a href="#default-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-3">false</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:174</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="positionmethod"><code class="tsd-tag">Optional</code><span>position<wbr/>Method</span><a href="#positionmethod" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">positionMethod</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">&quot;fixed&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;absolute&quot;</span></div>
+<div class="tsd-comment tsd-typography"><p>Determines which CSS <code>position</code> property to use.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default-6">Default<a href="#default-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-10">&#39;absolute&#39;</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:85</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="side"><code class="tsd-tag">Optional</code><span>side</span><a href="#side" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">side</span><span class="tsd-signature-symbol">?:</span> <a href="../types/dropdown-menu._internal_.Side.html" class="tsd-signature-type tsd-kind-type-alias">Side</a></div>
+<div class="tsd-comment tsd-typography"><p>Which side of the anchor element to align the popup against.
+May automatically change to avoid collisions.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default-7">Default<a href="#default-7" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-10">&#39;bottom&#39;</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:91</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="sideoffset"><code class="tsd-tag">Optional</code><span>side<wbr/>Offset</span><a href="#sideoffset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">sideOffset</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <a href="../types/dropdown-menu._internal_.OffsetFunction.html" class="tsd-signature-type tsd-kind-type-alias">OffsetFunction</a></div>
+<div class="tsd-comment tsd-typography"><p>Distance between the anchor and the popup in pixels.
+Also accepts a function that returns the distance to read the dimensions of the anchor
+and positioner elements, along with its side and alignment.</p>
+<p>The function takes a <code>data</code> object parameter with the following properties:</p>
+<ul>
+<li><code>data.anchor</code>: the dimensions of the anchor element with properties <code>width</code> and <code>height</code>.</li>
+<li><code>data.positioner</code>: the dimensions of the positioner element with properties <code>width</code> and <code>height</code>.</li>
+<li><code>data.side</code>: which side of the anchor element the positioner is aligned against.</li>
+<li><code>data.align</code>: how the positioner is aligned relative to the specified side.</li>
+</ul>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-2">Example<a href="#example-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="jsx"><span class="hl-12">&lt;</span><span class="hl-5">Positioner</span><br/><span class="hl-1">  </span><span class="hl-14">sideOffset</span><span class="hl-1">=</span><span class="hl-3">{</span><span class="hl-15">({ </span><span class="hl-0">side</span><span class="hl-15">, </span><span class="hl-0">align</span><span class="hl-15">, </span><span class="hl-0">anchor</span><span class="hl-15">, </span><span class="hl-0">positioner</span><span class="hl-15"> }) </span><span class="hl-3">=&gt;</span><span class="hl-15"> {</span><br/><span class="hl-15">    </span><span class="hl-9">return</span><span class="hl-15"> </span><span class="hl-0">side</span><span class="hl-15"> </span><span class="hl-1">===</span><span class="hl-15"> </span><span class="hl-10">&#39;top&#39;</span><span class="hl-15"> </span><span class="hl-1">||</span><span class="hl-15"> </span><span class="hl-0">side</span><span class="hl-15"> </span><span class="hl-1">===</span><span class="hl-15"> </span><span class="hl-10">&#39;bottom&#39;</span><br/><span class="hl-15">      </span><span class="hl-1">?</span><span class="hl-15"> </span><span class="hl-0">anchor</span><span class="hl-15">.</span><span class="hl-0">height</span><br/><span class="hl-15">      </span><span class="hl-1">:</span><span class="hl-15"> </span><span class="hl-0">anchor</span><span class="hl-15">.</span><span class="hl-0">width</span><span class="hl-15">;</span><br/><span class="hl-15">  }</span><span class="hl-3">}</span><br/><span class="hl-12">/&gt;</span>
+</code><button type="button">Copy</button></pre>
+
+</div>
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default-8">Default<a href="#default-8" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-8">0</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:116</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="sticky"><code class="tsd-tag">Optional</code><span>sticky</span><a href="#sticky" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">sticky</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-comment tsd-typography"><p>Whether to maintain the popup in the viewport after
+the anchor element was scrolled out of view.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default-9">Default<a href="#default-9" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-3">false</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts:162</li></ul></aside></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
+<div><a href="#align" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>align</span></a><a href="#alignoffset" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>align<wbr/>Offset</span></a><a href="#anchor" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>anchor</span></a><a href="#arrowpadding" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>arrow<wbr/>Padding</span></a><a href="#collisionavoidance" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>collision<wbr/>Avoidance</span></a><a href="#collisionboundary" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>collision<wbr/>Boundary</span></a><a href="#collisionpadding" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>collision<wbr/>Padding</span></a><a href="#disableanchortracking" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>disable<wbr/>Anchor<wbr/>Tracking</span></a><a href="#positionmethod" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>position<wbr/>Method</span></a><a href="#side" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>side</span></a><a href="#sideoffset" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>side<wbr/>Offset</span></a><a href="#sticky" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>sticky</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="../index.html">the-road-to-next-app</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>

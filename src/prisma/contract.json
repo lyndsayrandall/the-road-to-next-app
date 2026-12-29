@@ -78,6 +78,23 @@
                 "value": "DONE"
               }
             ]
+          },
+          "UserRole": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "USER",
+                "value": "USER"
+              },
+              {
+                "name": "ADMIN",
+                "value": "ADMIN"
+              },
+              {
+                "name": "SUPER_ADMIN",
+                "value": "SUPER_ADMIN"
+              }
+            ]
           }
         },
         "models": {
@@ -582,6 +599,19 @@
                   "kind": "scalar"
                 }
               },
+              "role": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "UserRole",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
               "username": {
                 "nullable": true,
                 "type": {
@@ -619,6 +649,9 @@
                 },
                 "originalUserId": {
                   "column": "originalUserId"
+                },
+                "role": {
+                  "column": "role"
                 },
                 "username": {
                   "column": "username"
@@ -1089,6 +1122,19 @@
                   "kind": "scalar"
                 }
               },
+              "role": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "UserRole",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
               "updatedAt": {
                 "nullable": false,
                 "type": {
@@ -1194,6 +1240,9 @@
                 },
                 "name": {
                   "column": "name"
+                },
+                "role": {
+                  "column": "role"
                 },
                 "updatedAt": {
                   "column": "updatedAt"
@@ -1830,6 +1879,11 @@
                   "expression": "array_position(\"deletedTicketIds\", NULL) IS NULL",
                   "name": "deleted_user_archive_deletedTicketIds_elem_not_null_f7eb8a54",
                   "prefix": "deleted_user_archive_deletedTicketIds_elem_not_null"
+                },
+                {
+                  "expression": "\"role\" IN ('USER', 'ADMIN', 'SUPER_ADMIN')",
+                  "name": "deleted_user_archive_role_check_a8bee70d",
+                  "prefix": "deleted_user_archive_role_check"
                 }
               ],
               "columns": {
@@ -1902,6 +1956,21 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
+                },
+                "role": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "USER"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "UserRole",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 },
                 "username": {
                   "codecId": "pg/text@1",
@@ -2266,6 +2335,13 @@
               "uniques": []
             },
             "user": {
+              "checks": [
+                {
+                  "expression": "\"role\" IN ('USER', 'ADMIN', 'SUPER_ADMIN')",
+                  "name": "user_role_check_a8bee70d",
+                  "prefix": "user_role_check"
+                }
+              ],
               "columns": {
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
@@ -2317,6 +2393,21 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
+                },
+                "role": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "USER"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "UserRole",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 },
                 "updatedAt": {
                   "codecId": "pg/timestamptz-date@1",
@@ -2429,6 +2520,14 @@
                 "IN_PROGRESS",
                 "DONE"
               ]
+            },
+            "UserRole": {
+              "kind": "valueSet",
+              "values": [
+                "USER",
+                "ADMIN",
+                "SUPER_ADMIN"
+              ]
             }
           }
         },
@@ -2436,7 +2535,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "59d6e5c8b6b37a292f0851c8544438843e295a2386edf3ca3e4a133c4a683f36"
+    "storageHash": "3b8e6ddecebcaea38398fbae5109d53c1ef5d789095ff0354b78a6dae9c0809b"
   },
   "execution": {
     "executionHash": "7ab12fe54c86d93fd4956fa1cf1580d58f346cf50085449dc192f9e8bbae85e0",
