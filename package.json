@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "generate:routes": "node scripts/generate-routes.mts",
-    "dev": "npm run generate:routes && npm run docs:all && next dev",
-    "prebuild": "npm run generate:routes && npx next typegen && npm run docs:all && prisma contract emit",
+    "dev": "npm run generate:routes && npm run docs:sync && next dev",
+    "prebuild": "npm run generate:routes && npx next typegen && npm run docs:sync && prisma contract emit",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -14,9 +14,11 @@
     "contract:emit": "prisma contract emit",
     "db:seed": "tsx src/prisma/seed.ts",
     "db:erd": "tsx scripts/pull-schema.ts",
-    "docs": "typedoc",
+    "docs": "typedoc",    
     "docs:ui": "typedoc --entryPoints src/components/ui --exclude \"\" --out content/docs-ui",
-    "docs:all": "npm run db:erd && npm run docs && npm run docs:ui"
+    "docs:all": "npm run docs && npm run docs:ui",
+    "schema:erd": "tsx scripts/pull-schema.ts",
+    "docs:sync": "tsx scripts/sync-docs.ts"
 
   },
   "dependencies": {

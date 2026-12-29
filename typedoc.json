@@ -16,7 +16,7 @@
     "src/generated/**",
     "src/prisma/contract.d.ts"
   ],
-  "sourceLinkTemplate": "https://github.com{path}#L{line}",
+  "sourceLinkTemplate": "https://github.com/lyndsayrandall/the-road-to-next-app/blob/main/{path}#L{line}",
   "highlightLanguages": ["ts", "tsx", "js", "jsx", "json", "bash"],
   "validation": {
     "notExported": false,

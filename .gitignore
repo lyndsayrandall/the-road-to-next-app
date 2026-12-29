@@ -47,6 +47,8 @@ info.txt
 
 *.md
 !content/**/*.md
+!README.md
+!prisma-8.md
 *.agents
 *.claude
 *.cursor
@@ -56,5 +58,6 @@ info.txt
 
 
 # TypeDoc generated documentation
-/docs
-/docs/ui
+
+content/docs-ui
+

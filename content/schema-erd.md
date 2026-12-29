@@ -1,6 +1,6 @@
 # Supabase Database Schema (ERD)
 
-> Auto-generated from live Supabase `public` schema on 2026-12-29T00:59:40.876Z.
+> Auto-generated from live Supabase `public` schema on 2026-12-29T02:44:36.814Z.
 
 ```mermaid
 erDiagram
