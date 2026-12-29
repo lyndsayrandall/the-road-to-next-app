@@ -46,6 +46,7 @@ dist/
 info.txt
 
 *.md
+!content/**/*.md
 *.agents
 *.claude
 *.cursor
